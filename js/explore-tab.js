@@ -57,8 +57,8 @@
     function showData(data) {
         videos = data.videos;
         var featured = $('.explore-featured');
-        featured.hidden = !videos.length;
-        if (videos.length) featured.querySelector('img').src = videos[0].thumb;
+        var img = featured && featured.querySelector('img');
+        if (img && videos.length) img.src = videos[0].thumb;
         render();
     }
 

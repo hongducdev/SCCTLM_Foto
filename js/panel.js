@@ -80,7 +80,7 @@
 
     // Lệnh tạo layer retouch: Trước / Sau (jsx/before-after.jsx) ghi nhớ layer mới của các lệnh này.
     // Không tính Hàng loạt (BA, xử lý nhiều ảnh), Chữ / Logo, Brush, Mở RAW, BUGFIX và chính nút Trước / Sau.
-    var TRACKED_EXT = /^(DS|WT|RE|DB|SE|LS|BTNPFSD2|TC|SH)$/;
+    var TRACKED_EXT = /^(DS|WT|RE|DB|SE|LS|BTNPFSD2|TC|SH|EC_BACKLIGHT|EC_BEVEL|EC_CHROME|EC_CHROME_APPLY|EC_SHADOW|EC_MOTION_TRAIL|EC_EXTRUDE)$/;
     // Lệnh dựng lại hoặc gộp ảnh (khung EXIF, watermark, artboard, Hàng loạt, Chữ / Logo) không ghi layer nhưng phải hiện lại
     // layer đang ẩn bởi Trước / Sau, nếu không Flatten / Merge sẽ làm mất kết quả retouch.
     function restoresHidden(kind, name) {
@@ -108,7 +108,9 @@
         shortcut: { valid: function (name) { return SHORTCUT_LIST.test(name); }, target: '$.scctlmFotoShortcutSetup.install', passName: true, label: 'Phím tắt Action', anyDocument: true },
         artboard: { valid: function (name) { return window.scctlmFotoArtboard.spec.test(name); }, target: '$._ext_ARTBOARD.run', passName: true, label: 'Artboard', anyDocument: true },
         frame: { valid: function (name) { return window.scctlmFotoExifFrame.spec.test(name); }, target: '$._ext_EXIFFRAME.run', passName: true, label: 'Watermark' },
-        wm: { valid: function (name) { return window.scctlmFotoWmSpec.plan.test(name); }, target: '$._ext_WMDRAW.run', passName: true, label: 'Watermark' }
+        wm: { valid: function (name) { return window.scctlmFotoWmSpec.plan.test(name); }, target: '$._ext_WMDRAW.run', passName: true, label: 'Watermark' },
+        // Lưới phối cảnh: spec đã qua window.scctlmFotoPerspective.spec; vẽ bằng jsx/perspective-draw.jsx. Không nằm trong Trước / Sau (lưới là guide, không phải retouch)
+        persp: { valid: function (name) { return window.scctlmFotoPerspective.spec.test(name); }, target: '$._ext_PERSPECTIVE.run', passName: true, label: 'Phối cảnh' }
     };
     // Only WM (its own batch dialog), BPP/BPPRESET (brush setup), OPENRAW (opens the image) and BUGFIX run without an open image;
     // BA processes every open document, so it needs at least one.
@@ -127,6 +129,9 @@
         if (busy) { if (done) done('SCCTLM_BUSY'); return; }
         busy = true;
         document.body.classList.add('is-busy');
+        // Trạng thái bận / xong / lỗi trên chính nút vừa bấm (js/button-flow.js)
+        var flow = window.scctlmFotoButtonFlow ? window.scctlmFotoButtonFlow.begin() : null;
+        var endFlow = function (res) { if (flow) window.scctlmFotoButtonFlow.end(flow, res); };
         var target = typeof command.target === 'function' ? command.target(name) : command.target;
         var args = command.passName ? JSON.stringify(name) : arg !== undefined ? JSON.stringify(arg) : '';
         var label = command.label || name;
@@ -146,6 +151,8 @@
             cs.evalScript(code, function (res) {
                 busy = false;
                 document.body.classList.remove('is-busy');
+                // Trước done(): lệnh nối tiếp gọi trong done() vẫn nằm chung vòng đời của nút
+                endFlow(res);
                 if (res === 'SCCTLM_NO_DOCUMENT') {
                     notify('Chưa mở ảnh', 'Hãy mở ảnh trong Photoshop trước khi chạy lệnh.');
                 } else if (res !== 'SCCTLM_OK' && res !== 'SCCTLM_CANCEL' && res !== 'SCCTLM_EXISTS') {
@@ -157,6 +164,7 @@
         } catch (e) {
             busy = false;
             document.body.classList.remove('is-busy');
+            endFlow('SCCTLM_ERROR');
             reportError(e, { source: 'cep' });
             if (done) done('SCCTLM_ERROR');
         }
@@ -179,6 +187,8 @@
     window.scctlmFotoRunFrame = function (spec, done) { run('frame', spec, done); };
     // kế hoạch đã qua window.scctlmFotoWmSpec.plan; vẽ watermark mẫu gốc bằng jsx/wm-draw.jsx
     window.scctlmFotoRunWm = function (plan, done) { run('wm', plan, done); };
+    // spec đã qua window.scctlmFotoPerspective.spec; vẽ nhóm layer lưới phối cảnh bằng jsx/perspective-draw.jsx
+    window.scctlmFotoRunPerspective = function (spec, done) { run('persp', spec, done); };
     // Cho module khác (js/brush-setup-controls.js, js/rim-color-controls.js) chạy lệnh $._ext_<name> và nhận kết quả
     window.scctlmFotoRunCommand = function (name, done, arg) { run('ext', name, done, arg); };
 
@@ -211,15 +221,60 @@
 
     // --- Cập nhật từ GitHub Release (logic trong js/github-updater.js) ---
     var release = null;
+    var toastHideTimer = 0;
+    function reducedMotion() {
+        return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    }
+    // Đo chiều cao footer dính đang hiện để toast nổi không che nút chính
+    function toastOffset() {
+        var toast = document.querySelector('.panel-toast');
+        if (!toast || !toast.style || !toast.style.setProperty) return;
+        var footers = document.querySelectorAll('.ab-footer, .persp-footer, .ef-footer');
+        var bottom = 8;
+        for (var i = 0; i < footers.length; i += 1) {
+            var rect = footers[i].getBoundingClientRect ? footers[i].getBoundingClientRect() : null;
+            if (rect && rect.height > 0 && rect.width > 0) {
+                bottom = Math.ceil(rect.height) + 8;
+                break;
+            }
+        }
+        toast.style.setProperty('--toast-bottom', bottom + 'px');
+    }
     function status(text, isError) {
         var box = document.querySelector('.panel-status');
         if (!box) return;
+        var toast = document.querySelector('.panel-toast');
+        clearTimeout(toastHideTimer);
         box.textContent = text || '';
-        box.hidden = !text;
         box.className = 'panel-status' + (isError ? ' is-error' : '');
-        fitHeight();
+        if (!toast) {
+            box.hidden = !text;
+            return;
+        }
+        if (text) {
+            toast.setAttribute('data-kind', isError ? 'error' : 'info');
+            toastOffset();
+            var wasHidden = toast.hidden;
+            toast.hidden = false;
+            if (wasHidden && !reducedMotion() && window.requestAnimationFrame) {
+                toast.classList.remove('is-in');
+                window.requestAnimationFrame(function () { if (!toast.hidden) toast.classList.add('is-in'); });
+            } else {
+                toast.classList.add('is-in');
+            }
+            return;
+        }
+        toast.classList.remove('is-in');
+        if (reducedMotion()) {
+            toast.hidden = true;
+        } else {
+            toastHideTimer = setTimeout(function () { if (!box.textContent) toast.hidden = true; }, 200);
+        }
     }
+    var toastClose = document.querySelector && document.querySelector('.panel-toast-close');
+    if (toastClose) toastClose.addEventListener('click', function () { status(''); });
     window.scctlmFotoStatus = status;
+    window.scctlmFotoToastOffset = toastOffset;
     window.scctlmFotoFitHeight = fitHeight;
     window.scctlmFotoFlashStatus = flashStatus;
     // Thông báo ngắn, tự ẩn nếu chưa bị thông báo khác thay
@@ -283,6 +338,7 @@
         if (window.scctlmFotoInitTabs) window.scctlmFotoInitTabs();
         if (window.scctlmFotoInitExplore) window.scctlmFotoInitExplore();
         if (window.scctlmFotoInitArtboard) window.scctlmFotoInitArtboard();
+        if (window.scctlmFotoInitPerspective) window.scctlmFotoInitPerspective();
         if (window.scctlmFotoInitFrame) window.scctlmFotoInitFrame();
         if (window.scctlmFotoInitWm) window.scctlmFotoInitWm();
         if (window.scctlmFotoInitColorPresets) window.scctlmFotoInitColorPresets(base);

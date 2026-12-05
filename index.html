@@ -9,9 +9,11 @@
     <link rel="stylesheet" href="css/explore.css" type="text/css">
     <link rel="stylesheet" href="css/button-icons.css" type="text/css">
     <link rel="stylesheet" href="css/artboard.css" type="text/css">
+    <link rel="stylesheet" href="css/perspective.css" type="text/css">
     <link rel="stylesheet" href="css/exif-frame.css" type="text/css">
     <link rel="stylesheet" href="css/color-presets.css" type="text/css">
     <link rel="stylesheet" href="css/diagnostics.css" type="text/css">
+    <link rel="stylesheet" href="css/button-flow.css" type="text/css">
     <link rel="stylesheet" href="css/focus-ring.css" type="text/css">
     <script type="text/javascript" src="./js/CSInterface.js"></script>
 
@@ -24,28 +26,28 @@
 	<header class="panel-header">
 		<img class="panel-logo" src="img/logo.svg" alt="SCCTLM">
 			<div class="panel-brand">
-				<div class="panel-title">SCCTLM_Foto</div>
-				<div class="panel-tagline"><span class="panel-version"></span>Sáng chơi chữ · Tối làm màu</div>
+				<span class="panel-title">SCCTLM <b>Foto</b></span>
+				<span class="panel-version"></span>
 			</div>
 		<button class="icon-button support-button" data-tab="support" aria-selected="false" title="Ủng hộ SCCTLM" aria-label="Ủng hộ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg></button>
 		<button class="icon-button update-button" onclick="scctlmFotoUpdate()" title="Kiểm tra cập nhật từ GitHub" aria-label="Cập nhật plugin">
-			<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.8 6.8M8 10l3.2-3.2M3 13h10"/></svg>
+			<svg viewBox="0 0 16 16" aria-hidden="true"><path class="bf-drop" d="M8 2v8m0 0L4.8 6.8M8 10l3.2-3.2"/><path d="M3 13h10"/></svg>
 		</button>
 		<button class="icon-button reload-panel" onclick="scctlmFotoReload()" title="Nạp lại code plugin (không cần tắt Photoshop)" aria-label="Nạp lại plugin">
-			<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.4h-2.4"/></svg>
+			<svg class="bf-spin-all" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.4h-2.4"/></svg>
 		</button>
 	</header>
-	<div class="panel-status" role="status" hidden></div>
 	<nav class="tab-bar" role="tablist" aria-label="Mục chức năng">
-		<button class="tab-button is-active" role="tab" data-tab="retouch" aria-selected="true"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m11 10 3 3"/><path d="M6.5 21A3.5 3.5 0 1 0 3 17.5a2.62 2.62 0 0 1-.708 1.792A1 1 0 0 0 3 21z"/><path d="M9.969 17.031 21.378 5.624a1 1 0 0 0-3.002-3.002L6.967 14.031"/></svg><span>Retouch</span></button>
-		<button class="tab-button" role="tab" data-tab="artboard" aria-selected="false"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="22" x2="2" y1="6" y2="6"/><line x1="22" x2="2" y1="18" y2="18"/><line x1="6" x2="6" y1="2" y2="22"/><line x1="18" x2="18" y1="2" y2="22"/></svg><span>Artboard</span></button>
-		<button class="tab-button" role="tab" data-tab="frame" aria-selected="false"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg><span>Watermark</span></button>
-		<button class="tab-button" role="tab" data-tab="explore" aria-selected="false"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg><span>Khám phá</span></button>
+		<button class="tab-button is-active" role="tab" data-tab="retouch" data-color="#4cc479" aria-selected="true"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m11 10 3 3"/><path d="M6.5 21A3.5 3.5 0 1 0 3 17.5a2.62 2.62 0 0 1-.708 1.792A1 1 0 0 0 3 21z"/><path d="M9.969 17.031 21.378 5.624a1 1 0 0 0-3.002-3.002L6.967 14.031"/></svg><span class="tab-label">Retouch</span></button>
+		<button class="tab-button" role="tab" data-tab="artboard" data-color="#5cd2ef" aria-selected="false"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="22" x2="2" y1="6" y2="6"/><line x1="22" x2="2" y1="18" y2="18"/><line x1="6" x2="6" y1="2" y2="22"/><line x1="18" x2="18" y1="2" y2="22"/></svg><span class="tab-label">Artboard</span></button>
+		<button class="tab-button" role="tab" data-tab="perspective" data-color="#d88bf0" aria-selected="false"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span class="tab-label">Phối cảnh</span></button>
+		<button class="tab-button" role="tab" data-tab="frame" data-color="#ee8b78" aria-selected="false"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg><span class="tab-label">Watermark</span></button>
+		<button class="tab-button" role="tab" data-tab="explore" data-color="#b8ee8a" aria-selected="false"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg><span class="tab-label">Khám phá</span></button>
 	</nav>
 	<div class="tab-pane" role="tabpanel" data-tab="retouch">
 		<section class="group group-retouch" aria-label="Retouch">
 			<div class="section-title" role="button" tabindex="0" aria-expanded="true"><svg class="section-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>Retouch</div>
-			<button class="ba11 btn-primary" onclick="onClickButton('DS')" title="Làm da tự động với thiết lập đã lưu"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4c-1.1-.7-2.5-1-4-1-4.4 0-7 3.5-7 8v3c0 4 2.6 7 7 7 1.4 0 2.6-.3 3.6-1"/><path d="M8.5 10h.01M13.5 10h.01M9 16c1.3 1 2.7 1 4 0"/><path d="m18 3 1.2 3.8L23 8l-3.8 1.2L18 13l-1.2-3.8L13 8l3.8-1.2Z"/></svg><span>Làm da</span><em>v5.0</em></button>
+			<button class="ba11 btn-primary" onclick="onClickButton('DS')" title="Làm da tự động với thiết lập đã lưu"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4c-1.1-.7-2.5-1-4-1-4.4 0-7 3.5-7 8v3c0 4 2.6 7 7 7 1.4 0 2.6-.3 3.6-1"/><path d="M8.5 10h.01M13.5 10h.01M9 16c1.3 1 2.7 1 4 0"/><path class="bf-twinkle" d="m18 3 1.2 3.8L23 8l-3.8 1.2L18 13l-1.2-3.8L13 8l3.8-1.2Z"/></svg><span>Làm da</span><em>v5.0</em></button>
 			<div class="action-grid">
 				<button onclick="doa('ZCZQ')" title="Son môi"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c4-2 6-7 10-3 4-4 6 1 10 3-5 8-15 8-20 0ZM2 12h20"/></svg><span>Son môi</span></button>
 				<button onclick="onClickButton('WT')" title="Trắng răng"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10c0 5-1 11-3 11-1.5 0-1-6-3-6s-1.5 6-3 6c-2 0-4-8-4-12 0-6 4-6 7-4"/><path d="m18 2 1 3 3 1-3 1-1 3-1-3-3-1 3-1Z"/></svg><span>Trắng răng</span></button>
@@ -76,7 +78,7 @@
 		<section class="group group-brush" aria-label="Brush Lab">
 			<div class="section-title" role="button" tabindex="0" aria-expanded="true"><svg class="section-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>Brush Lab<span class="brush-status" hidden title="Cọ đã thiết lập Pen Pressure"></span><button class="brush-gear" title="Thiết lập cọ: Shape Dynamics, Size / Angle / Roundness Jitter: Control = Pen Pressure" aria-label="Thiết lập cọ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
 			<div class="create-row">
-				<button class="create-btn" data-create="brush" title="Chạy Action Stroke Brush Path (tự nạp bộ Action nếu Photoshop chưa có)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></svg><span>Tạo Brush</span></button>
+				<button class="create-btn" data-create="brush" title="Chạy Action Stroke Brush Path (tự nạp bộ Action nếu Photoshop chưa có)"><svg class="bf-act" viewBox="0 0 24 24" aria-hidden="true"><path class="bf-sweep" d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></svg><span>Tạo Brush</span></button>
 				<button class="create-key" data-create="brush" aria-label="Gán phím tắt cho Tạo Brush"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg><span class="create-key-text"></span></button>
 			</div>
 			<canvas class="brush-preview" aria-label="Xem trước nét cọ"></canvas>
@@ -93,7 +95,7 @@
 		<section class="group group-rim" aria-label="Rim Light">
 			<div class="section-title" role="button" tabindex="0" aria-expanded="true"><svg class="section-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>Rim Light<button class="rim-reset" hidden title="Đặt lại: màu trắng, độ sáng 100%" aria-label="Đặt lại Rim Light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button></div>
 			<div class="create-row">
-				<button class="create-btn" data-create="rim" title="Chạy Action YouTube Rim Light (tự nạp bộ Action nếu Photoshop chưa có)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/><path d="M18 3v4M16 5h4"/></svg><span>Tạo Rim Light</span></button>
+				<button class="create-btn" data-create="rim" title="Chạy Action YouTube Rim Light (tự nạp bộ Action nếu Photoshop chưa có)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/><path class="bf-twinkle" d="M18 3v4M16 5h4"/></svg><span>Tạo Rim Light</span></button>
 				<button class="create-key" data-create="rim" aria-label="Gán phím tắt cho Tạo Rim Light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg><span class="create-key-text"></span></button>
 			</div>
 			<div class="rim-body" hidden>
@@ -112,56 +114,148 @@
 			<button class="cp-open-raw" onclick="onClickButton('OPENRAW')" title="Mở ảnh RAW không qua hộp thoại Camera Raw để dùng preset màu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6"/><path d="M12 18v-6M9.5 14.5 12 12l2.5 2.5"/></svg>Mở ảnh RAW</button>
 			<div class="color-presets"></div>
 		</section>
+		<section class="group group-effects is-collapsed" aria-label="Hiệu ứng">
+			<div class="section-title" role="button" tabindex="0" aria-expanded="false"><svg class="section-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>Hiệu ứng</div>
+			<div class="action-grid">
+				<button onclick="onClickButton('EC_BACKLIGHT')" title="Ngược sáng: tia sáng tỏa sau chủ thể (tạo lớp EC - Backlight)"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Ngược sáng</span></button>
+				<button onclick="onClickButton('EC_BEVEL')" title="Vát cạnh 3D: tạo nổi khối bằng Bevel &amp; Emboss (tạo lớp EC - Bevel)"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="8" y="8" width="8" height="8" rx="1"/><path d="M4.8 4.8 8 8M19.2 4.8 16 8M4.8 19.2 8 16M19.2 19.2 16 16"/></svg><span>Vát cạnh</span></button>
+				<button onclick="window.scctlmFotoRunChrome ? scctlmFotoRunChrome() : onClickButton('EC_CHROME')" title="Kim loại bóng: bề mặt chrome ánh kim (tạo lớp EC - Chrome)"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 7.8 4.5H12M3.6 9h7.8l3.9 6.7M10.4 15 6.5 20.1"/></svg><span>Kim loại</span></button>
+				<button onclick="onClickButton('EC_SHADOW')" title="Đổ bóng: tạo bóng đổ mềm phía sau lớp đang chọn (tạo lớp EC - Shadow)"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="12" height="12" rx="2"/><path d="M9 16v3a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/></svg><span>Đổ bóng</span></button>
+				<button onclick="onClickButton('EC_MOTION_TRAIL')" title="Vệt chạy: tạo vệt chuyển động phía sau đối tượng (tạo lớp EC - Motion Trail)"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="16" cy="12" r="4"/><path d="M3 9h7M2 12h8M4 15h6"/></svg><span>Vệt chạy</span></button>
+				<button onclick="onClickButton('EC_EXTRUDE')" title="Đẩy khối 3D: kéo chiều sâu khối phía sau đối tượng (tạo lớp EC - Extrude)"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9 12 4l7 5v6l-7 5-7-5Z"/><path d="M5 9l7 5 7-5M12 14v6"/></svg><span>Đẩy khối</span></button>
+			</div>
+		</section>
 	</div>
 	<div class="tab-pane" role="tabpanel" data-tab="artboard" hidden>
-			<div class="artboard">
-				<h2 class="artboard-title">Tạo artboard</h2>
-				<p class="artboard-sub">Chọn khổ. Tạo nhanh. Bắt đầu thiết kế.</p>
-				<div class="ab-search-wrap">
-					<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
-					<input class="ab-search" type="search" placeholder="Tìm kích thước..." aria-label="Tìm kích thước">
+		<section class="group ab2-card" id="ab2-card" aria-label="Tạo artboard">
+			<div class="ab2-head">
+				<h2 class="ab2-title" title="Tạo artboard theo khổ mạng xã hội, in ấn, màn hình hoặc tự chỉnh">Artboard</h2>
+				<div class="ab2-seg" id="ab2-tabs" role="radiogroup" aria-label="Cách chọn khổ">
+					<button type="button" class="ab2-seg-btn is-active" data-tab2="preset" role="radio" aria-checked="true" title="Chọn từ khổ mẫu">Mẫu</button>
+					<button type="button" class="ab2-seg-btn" data-tab2="custom" role="radio" aria-checked="false" title="Tự nhập hoặc kéo khổ trên khung xem trước">Tuỳ chỉnh</button>
 				</div>
-				<div class="ab-chips" role="group" aria-label="Lọc khổ">
-					<button class="ab-chip is-active" data-filter="all">Tất cả</button>
-					<button class="ab-chip" data-filter="album">Album</button>
-					<button class="ab-chip" data-filter="youtube">YouTube</button>
-					<button class="ab-chip" data-filter="custom">Tùy chỉnh</button>
+				<button type="button" class="ab2-icon-btn" id="ab2-find-btn" aria-expanded="false" title="Tìm khổ mẫu (tên, mã album, 1080x1350…)" aria-label="Tìm khổ mẫu">
+					<svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+				</button>
+			</div>
+			<div class="ab2-find" id="ab2-find" hidden><input type="search" id="ab2-q" placeholder="Tìm: story, 05A, 1080x1350…" aria-label="Tìm khổ mẫu" spellcheck="false"></div>
+			<div class="ab2-stage" id="ab2-stage" title="Lăn chuột: đổi số lượng · Shift + lăn: đổi khoảng cách">
+				<svg id="ab2-svg" aria-label="Xem trước artboard sẽ tạo"></svg>
+				<span class="ab2-cap" id="ab2-cap"></span>
+				<button type="button" class="ab2-rot" id="ab2-rot" title="Đổi chiều dọc ↔ ngang" aria-label="Đổi chiều">
+					<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="5" width="7" height="9" rx="1.2"/><path d="M8 2.2h3.2a2.6 2.6 0 0 1 2.6 2.6v2.8M12.2 5.9l1.6 1.7 1.6-1.7"/></svg>
+				</button>
+				<span class="ab2-count" id="ab2-count"></span>
+				<i class="ab2-handle" id="ab2-handle" hidden title="Kéo để đổi khổ · tự hít tỉ lệ chuẩn (Alt: bỏ hít, Shift: bước 1 px)"></i>
+			</div>
+			<div class="ab2-preset" id="ab2-preset">
+				<div class="ab2-cats" id="ab2-cats" role="group" aria-label="Nhóm khổ">
+					<button type="button" class="ab2-cat" data-cat="fav" title="Bài vuông, bài dọc, Story + các mẫu đã gắn sao (chuột phải vào mẫu để gắn sao)"><svg class="ab2-cat-ic lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/></svg><span>Hay dùng</span></button>
+					<button type="button" class="ab2-cat" data-cat="ig" title="Instagram: vuông, dọc 4:5, Story, ngang"><svg class="ab2-cat-ic" viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="1.5" width="11" height="11" rx="3.2"/><circle cx="7" cy="7" r="2.6"/><circle class="f" cx="10.3" cy="3.7" r=".8"/></svg><span>Instagram</span></button>
+					<button type="button" class="ab2-cat" data-cat="fb" title="Facebook: bài đăng, ảnh bìa, sự kiện, link"><svg class="ab2-cat-ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M8.6 12.5V7.4h1.9l.3-2H8.6V4.2c0-.6.2-1 1-1h1.1V1.5H9.2C7.6 1.5 6.6 2.5 6.6 4.1v1.3H4.9v2h1.7v5.1"/></svg><span>Facebook</span></button>
+					<button type="button" class="ab2-cat" data-cat="album" title="Album Facebook MHK: 1 đến 10 ảnh ghép sẵn"><svg class="ab2-cat-ic" viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="1.5" width="5" height="5" rx="1"/><rect x="7.5" y="1.5" width="5" height="5" rx="1"/><rect x="1.5" y="7.5" width="3" height="5" rx=".8"/><rect x="5.5" y="7.5" width="3" height="5" rx=".8"/><rect x="9.5" y="7.5" width="3" height="5" rx=".8"/></svg><span>Album</span></button>
+					<button type="button" class="ab2-cat" data-cat="tt" title="TikTok: video, ảnh bìa"><svg class="ab2-cat-ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M8 1.5v7.6a2.6 2.6 0 1 1-2.6-2.6M8 1.5c.3 1.8 1.6 3 3.6 3.1"/></svg><span>TikTok</span></button>
+					<button type="button" class="ab2-cat" data-cat="yt" title="YouTube: thumbnail, banner, Shorts, video"><svg class="ab2-cat-ic" viewBox="0 0 14 14" aria-hidden="true"><rect x="1.2" y="3" width="11.6" height="8" rx="2.4"/><path class="f" d="M5.8 5.3v3.4L8.8 7z"/></svg><span>YouTube</span></button>
+					<button type="button" class="ab2-cat" data-cat="print" title="In ấn: khổ A, Letter, danh thiếp, poster"><svg class="ab2-cat-ic lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>In ấn</span></button>
+					<button type="button" class="ab2-cat" data-cat="screen" title="Màn hình: desktop, laptop, iPhone, iPad, web"><svg class="ab2-cat-ic lu" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg><span>Màn hình</span></button>
 				</div>
-				<div class="ab-sections"></div>
-				<p class="ab-empty" hidden>Không có khổ nào khớp.</p>
-				<section class="group ab-group ab-custom-group" hidden>
-					<div class="section-title" role="button" tabindex="0" aria-expanded="true"><svg class="section-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>Kích thước tùy chỉnh</div>
-					<div class="ab-custom-row">
-						<input class="ab-custom-w" type="number" min="1" max="20000" value="1080" aria-label="Rộng (px)">
-						<span>×</span>
-						<input class="ab-custom-h" type="number" min="1" max="20000" value="1080" aria-label="Cao (px)">
-						<span>px</span>
-					</div>
-				</section>
-				<section class="group ab-group ab-setup" aria-label="Thiết lập">
-					<div class="section-title" role="button" tabindex="0" aria-expanded="true"><svg class="section-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>Thiết lập</div>
-					<div class="ab-segment" role="group" aria-label="Nơi tạo artboard">
-						<button class="ab-mode is-active" data-mode="new" aria-pressed="true" title="Mở tài liệu mới chứa các artboard">Tài liệu mới</button>
-						<button class="ab-mode" data-mode="current" aria-pressed="false" title="Thêm artboard vào bên phải tài liệu đang mở">File hiện tại</button>
-					</div>
-					<label class="ab-field"><span>Tên bộ</span><input class="ab-name" type="text" value="SCCTLM_Social" maxlength="60" spellcheck="false"></label>
-					<div class="ab-field-row">
-						<label class="ab-field ab-field-gap"><span>Khoảng cách</span><input class="ab-gap" type="number" min="0" max="1000" value="40"><em>px</em></label>
-						<label class="ab-field ab-field-bg"><span>Nền</span><select class="ab-background"><option value="white">Trắng</option><option value="black">Đen</option><option value="transparent">Trong suốt</option></select></label>
-					</div>
-					<label class="ab-switch"><span>Guide vùng an toàn</span><input class="ab-guides" type="checkbox"><i aria-hidden="true"></i></label>
-				</section>
-				<div class="ab-footer">
-					<div class="ab-summary-row"><svg class="ab-summary-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M4.8 8.2l2.2 2.2 4.2-4.6"/></svg><span class="ab-summary"></span></div>
-					<button class="ab-create">Tạo artboard</button>
-					<p class="ab-note">RGB · sRGB · Đơn vị px</p>
+				<div class="ab2-album-seg" id="ab2-album-seg" hidden role="radiogroup" aria-label="Số ảnh trong album">
+					<button type="button" class="ab2-seg-btn is-active" data-ag="0">1 ảnh</button>
+					<button type="button" class="ab2-seg-btn" data-ag="1">2–3</button>
+					<button type="button" class="ab2-seg-btn" data-ag="2">4–5</button>
+					<button type="button" class="ab2-seg-btn" data-ag="3">6–10</button>
+				</div>
+				<div class="ab2-chips" id="ab2-chips" role="group" aria-label="Khổ mẫu (Shift / Ctrl: chọn nhiều, chuột phải: gắn sao)"></div>
+			</div>
+			<div class="ab2-custom" id="ab2-custom" hidden>
+				<div class="ab2-ratios" id="ab2-ratios" role="group" aria-label="Tỉ lệ nhanh">
+					<button type="button" data-r="1:1" title="Vuông">1:1</button>
+					<button type="button" data-r="4:5" title="Post dọc">4:5</button>
+					<button type="button" data-r="9:16" title="Story / Reels / TikTok">9:16</button>
+					<button type="button" data-r="16:9" title="YouTube / slide">16:9</button>
+					<button type="button" data-r="595:842" title="Khổ A dọc · 1 : √2">A</button>
+				</div>
+				<div class="ab2-size-row">
+					<div class="ab2-val-box ab2-size"><input type="number" id="ab2-w" class="ab2-val-input" min="1" max="20000" step="1" value="1080" aria-label="Rộng"><span class="ab2-unit">W</span></div>
+					<button type="button" class="ab2-swap" id="ab2-swap" title="Đổi W ↔ H" aria-label="Đổi chiều rộng và cao">⇄</button>
+					<div class="ab2-val-box ab2-size"><input type="number" id="ab2-h" class="ab2-val-input" min="1" max="20000" step="1" value="1080" aria-label="Cao"><span class="ab2-unit">H</span></div>
+					<button type="button" class="ab2-pill" id="ab2-lock" aria-pressed="false" title="Khoá tỉ lệ khi kéo / nhập">Khoá</button>
 				</div>
 			</div>
+			<div class="slider-row ab2-row">
+				<span class="ab2-label">Số lượng</span>
+				<input type="range" id="ab2-n-slider" min="1" max="20" step="1" value="1" aria-label="Số lượng">
+				<div class="ab2-val-box"><input type="number" id="ab2-n" class="ab2-val-input" min="1" max="20" step="1" value="1" aria-label="Số lượng"><span class="ab2-unit">×</span></div>
+			</div>
+			<div class="slider-row ab2-row">
+				<span class="ab2-label">Khoảng cách</span>
+				<input type="range" id="ab2-gap-slider" min="0" max="400" step="10" value="40" aria-label="Khoảng cách">
+				<div class="ab2-val-box"><input type="number" id="ab2-gap" class="ab2-val-input" min="0" max="1000" step="10" value="40" aria-label="Khoảng cách"><span class="ab2-unit">px</span></div>
+			</div>
+			<div class="ab2-opts">
+				<div class="ab2-bgs" id="ab2-bgs" role="radiogroup" aria-label="Nền">
+					<button type="button" class="ab2-bg" data-bg="white" title="Nền trắng" aria-label="Nền trắng"></button>
+					<button type="button" class="ab2-bg" data-bg="black" title="Nền đen" aria-label="Nền đen"></button>
+					<button type="button" class="ab2-bg" data-bg="transparent" title="Không nền (trong suốt)" aria-label="Không nền"></button>
+				</div>
+				<button type="button" class="ab2-pill" id="ab2-guides" aria-pressed="false" title="Thêm guide vùng an toàn">Guide</button>
+				<div class="ab2-doc" id="ab2-doc" role="radiogroup" aria-label="Nơi tạo artboard">
+					<button type="button" class="ab2-seg-btn is-active" data-doc="new" title="Tạo tài liệu mới">Mới</button>
+					<button type="button" class="ab2-seg-btn" data-doc="current" title="Thêm vào tài liệu đang mở">Đang mở</button>
+				</div>
+			</div>
+			<div class="ab2-name-row" id="ab2-name-row"><input type="text" id="ab2-name" maxlength="60" value="SCCTLM_Social" aria-label="Tên tài liệu mới" title="Tên tài liệu mới" spellcheck="false"></div>
+			<button type="button" id="ab2-create" class="ab2-create"><svg class="lu bf-act" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><g class="bf-spin"><path d="M8 12h8"/><path d="M12 8v8"/></g></svg><span class="bf-label">Tạo artboard</span></button>
+		</section>
+	</div>
+	<div class="tab-pane" role="tabpanel" data-tab="perspective" hidden>
+		<div class="persp">
+			<div class="persp-stage"><canvas class="persp-canvas" tabindex="0" role="application" aria-label="Xem trước lưới phối cảnh. Space đổi điểm đang chọn, phím mũi tên dịch điểm, giữ Shift để dịch nhanh."></canvas></div>
+			<div class="persp-doc" role="status"></div>
+			<div class="persp-bar">
+				<label class="persp-switch"><span>Nền ảnh</span><input class="persp-show-image" type="checkbox" checked><i aria-hidden="true"></i></label>
+				<button class="persp-refresh" title="Chụp lại ảnh đang mở làm nền xem trước" aria-label="Làm mới nền ảnh"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.4h-2.4"/></svg></button>
+			</div>
+			<section class="group persp-group" aria-label="Dựng hộp">
+				<div class="section-title" role="button" tabindex="0" aria-expanded="true"><svg class="section-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>Dựng hộp</div>
+				<div class="persp-label">Mẫu</div>
+				<div class="persp-segment" role="group" aria-label="Mẫu" data-key="preset">
+					<button class="persp-opt" data-value="1" aria-pressed="false" title="Mặt trước nhìn thẳng, một điểm tụ"><svg class="seg-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="1.5" fill="currentColor" stroke="none"/><path d="M3 19 12 7l9 12"/><path d="M12 7v12"/></svg><span>1 điểm tụ</span></button>
+					<button class="persp-opt" data-value="2" aria-pressed="false" title="Nhìn chéo góc, hai điểm tụ"><svg class="seg-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="4" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="20" cy="12" r="1.5" fill="currentColor" stroke="none"/><path d="M4 12 12 6l8 6-8 6Z"/><path d="M12 6v12"/></svg><span>2 điểm tụ</span></button>
+					<button class="persp-opt" data-value="3" aria-pressed="false" title="Nhìn từ trên hoặc dưới, ba điểm tụ"><svg class="seg-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="4" cy="7" r="1.5" fill="currentColor" stroke="none"/><circle cx="20" cy="7" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="20" r="1.5" fill="currentColor" stroke="none"/><path d="M4 7 12 4l8 3-8 13Z"/><path d="M12 4v16"/></svg><span>3 điểm tụ</span></button>
+				</div>
+				<div class="persp-label">Cạnh trục</div>
+				<div class="persp-segment" role="group" aria-label="Cạnh trục" data-key="axis">
+					<button class="persp-opt" data-value="free" aria-pressed="false" title="Không khoá">Tự do</button>
+					<button class="persp-opt" data-value="horizontal" aria-pressed="false" title="Đường chân trời nằm ngang">Ngang 0°</button>
+					<button class="persp-opt" data-value="vertical" aria-pressed="false" title="Cạnh đứng của hộp thẳng đứng">Dọc 90°</button>
+				</div>
+				<div class="persp-label">Ống kính</div>
+				<div class="persp-segment" role="group" aria-label="Ống kính" data-key="lens">
+					<button class="persp-opt" data-value="straight" aria-pressed="false" title="Đường thẳng"><svg class="seg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16"/><path d="M4 16h16"/></svg><span>Thẳng</span></button>
+					<button class="persp-opt" data-value="wide" aria-pressed="false" title="Đường cong nhẹ"><svg class="seg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9q8-3 16 0"/><path d="M4 15q8 3 16 0"/></svg><span>Góc rộng</span></button>
+					<button class="persp-opt" data-value="fisheye" aria-pressed="false" title="Đường cong mạnh"><svg class="seg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10q8-7 16 0"/><path d="M4 14q8 7 16 0"/></svg><span>Mắt cá</span></button>
+				</div>
+				<div class="persp-label">Cạnh đứng</div>
+				<div class="persp-segment" role="group" aria-label="Cạnh đứng" data-key="vertical">
+					<button class="persp-opt" data-value="2" aria-pressed="false" title="Cạnh đứng song song">2 điểm</button>
+					<button class="persp-opt" data-value="3" aria-pressed="false" title="Cạnh đứng hội tụ về điểm tụ thứ ba">3 điểm</button>
+				</div>
+			</section>
+			<section class="group persp-group" aria-label="Lưới">
+				<div class="section-title" role="button" tabindex="0" aria-expanded="true"><svg class="section-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>Lưới</div>
+				<div class="slider-row"><svg class="slider-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16M10 4v16M16 4v16M22 4v16M2 8h20M2 16h20"/></svg><span class="slider-label">Mật độ</span><input type="range" class="persp-density" min="4" max="60" value="18" aria-label="Mật độ lưới"><output class="persp-density-value">18</output></div>
+				<div class="slider-row"><svg class="slider-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg><span class="slider-label">Độ mờ</span><input type="range" class="persp-opacity" min="1" max="100" value="70" aria-label="Độ mờ của lưới"><output class="persp-opacity-value">70%</output></div>
+				<label class="persp-color"><span>Màu lưới</span><input class="persp-color-input" type="color" value="#00c8ff"><em class="persp-color-hex">#00C8FF</em></label>
+			</section>
+			<div class="persp-footer">
+				<button class="persp-create"><svg class="lu bf-act" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><g class="bf-draw"><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/></g></svg><span class="bf-label">Tạo lưới</span></button>
+				<p class="persp-note">RGB · Đơn vị px · Hoàn tác một bước</p>
+			</div>
+		</div>
 	</div>
 	<div class="tab-pane" role="tabpanel" data-tab="frame" hidden>
 			<div class="exif-frame">
-				<h2 class="ef-title">Watermark</h2>
-				<p class="ef-sub">Thêm watermark cho ảnh đang mở: dùng mẫu gốc của app Xiaomi Leica hoặc tự tạo viền, logo và dòng thông số.</p>
 					<div class="ef-mode" role="group" aria-label="Chế độ watermark">
 						<button class="ef-mode-btn is-active" data-mode="wm" aria-pressed="true">Mẫu gốc</button>
 						<button class="ef-mode-btn" data-mode="custom" aria-pressed="false">Tự tạo</button>
@@ -177,7 +271,7 @@
 					<label class="ef-field"><span>Địa chỉ</span><input class="ef-wm-address" type="text" spellcheck="false" placeholder="Bỏ trống: dùng GPS"></label>
 					<label class="ef-field"><span>ISO</span><input class="ef-wm-iso" type="text" inputmode="numeric" spellcheck="false" placeholder="Bỏ trống: lấy EXIF"></label>
 					<div class="ef-font-slot ef-wm-font-slot"></div>
-					<button class="ef-wm-apply">Vẽ watermark mẫu gốc</button>
+					<button class="ef-wm-apply"><svg class="lu bf-act" viewBox="0 0 24 24" aria-hidden="true"><g class="bf-tilt"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/><path d="m14 7 3 3"/></g><g class="bf-twinkle"><path d="M5 6v4"/><path d="M7 8H3"/></g><g class="bf-twinkle bf-d2"><path d="M19 14v4"/><path d="M21 16h-4"/></g></svg><span class="bf-label">Vẽ watermark mẫu gốc</span></button>
 				</section>
 				<div class="ef-mode-custom" hidden>
 					<section class="group ef-group is-collapsed">
@@ -205,9 +299,9 @@
 						<label class="ef-field"><span>Giãn dòng</span><input class="ef-gap" type="number"><em>%</em></label>
 					</div>
 					<div class="ef-segment" role="group" aria-label="Canh chữ">
-						<button class="ef-align" data-align="left" aria-pressed="false">Trái</button>
-						<button class="ef-align is-active" data-align="center" aria-pressed="true">Giữa</button>
-						<button class="ef-align" data-align="right" aria-pressed="false">Phải</button>
+						<button class="ef-align" data-align="left" aria-pressed="false"><svg class="seg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 6H3"/><path d="M15 12H3"/><path d="M17 18H3"/></svg><span>Trái</span></button>
+						<button class="ef-align is-active" data-align="center" aria-pressed="true"><svg class="seg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 6H3"/><path d="M17 12H7"/><path d="M19 18H5"/></svg><span>Giữa</span></button>
+						<button class="ef-align" data-align="right" aria-pressed="false"><svg class="seg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 6H3"/><path d="M21 12H9"/><path d="M21 18H7"/></svg><span>Phải</span></button>
 					</div>
 					<div class="ef-row">
 						<label class="ef-field"><span>Chữ chính</span><input class="ef-text" type="color"></label>
@@ -248,7 +342,7 @@
 				<div class="ef-preview" hidden></div>
 				<div class="ef-footer">
 					<div class="ef-summary-row"><svg class="ef-summary-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M4.8 8.2l2.2 2.2 4.2-4.6"/></svg><span class="ef-summary"></span></div>
-					<button class="ef-apply">Áp dụng watermark</button>
+					<button class="ef-apply"><svg class="lu bf-act" viewBox="0 0 24 24" aria-hidden="true"><g class="bf-tilt"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/><path d="m14 7 3 3"/></g><g class="bf-twinkle"><path d="M5 6v4"/><path d="M7 8H3"/></g><g class="bf-twinkle bf-d2"><path d="M19 14v4"/><path d="M21 16h-4"/></g></svg><span class="bf-label">Áp dụng watermark</span></button>
 					<p class="ef-note">Viền và chữ tính theo cạnh ngắn của ảnh · Ctrl+Z hoàn tác một lần</p>
 				</div>
 					</div>
@@ -256,57 +350,49 @@
 	</div>
 	<div class="tab-pane" role="tabpanel" data-tab="explore" hidden>
 		<div class="explore">
-				<h2 class="explore-title">Khám phá</h2>
-				<p class="explore-sub">Học thêm mỗi ngày cùng SCCTLM.</p>
 				<section class="explore-card explore-community" aria-label="Cộng đồng">
-					<div class="explore-card-head">
+					<h4 class="explore-card-head">
 						<svg class="explore-fb" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877f2"/><path d="M13.3 19v-6.2h2.1l.3-2.5h-2.4V8.800c0-.7.2-1.200 1.200-1.200h1.300V5.400c-.2 0-1-.1-1.900-.1-1.900 0-3.200 1.200-3.200 3.300v1.700H8.600v2.500h2.100V19z" fill="#fff"/></svg>
 						<span>Mới từ cộng đồng</span><em class="explore-badge">Mới</em>
-					</div>
+					</h4>
 					<div class="explore-community-body">
-						<img class="explore-community-art" src="img/logo.svg" alt="">
-						<div>
+						<img class="explore-community-art" src="img/logo.svg" alt="SCCTLM">
+						<div class="explore-community-text">
 							<strong>Cập nhật từ group SCCTLM</strong>
 							<span>Tin cộng đồng · Nội dung minh hoạ</span>
-							<button class="explore-blue" data-open="facebook">Xem trên Facebook <svg class="ext-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3 7.5 8.5"/></svg></button>
+							<button type="button" class="explore-blue" data-open="facebook">Xem trên Facebook <svg class="ext-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></button>
 						</div>
 					</div>
 				</section>
-				<section class="explore-learn" aria-label="Học cùng SCCTLM">
-					<button class="explore-learn-head" aria-expanded="true">
-						<svg class="explore-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
-						<span class="explore-yt"><svg class="play-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l8 5-8 5z"/></svg></span><span>Học cùng SCCTLM</span>
-					</button>
+				<section class="explore-card explore-learn" aria-label="Học cùng SCCTLM">
+					<h4 class="explore-card-head">
+						<svg class="explore-yt-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#fff"/><path d="M10 9l5 3-5 3z" fill="#1c1c1c"/></svg>
+						<span>Học cùng SCCTLM</span>
+					</h4>
 					<div class="explore-learn-body">
 						<div class="explore-channel">
 							<img src="img/logo.svg" alt="">
 							<div><strong>SCCTLM</strong><span>@scctlm</span></div>
-							<button class="explore-outline" data-open="channel">Xem kênh <svg class="ext-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3 7.5 8.5"/></svg></button>
+							<button type="button" class="explore-outline" data-open="channel">Xem kênh <svg class="ext-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></button>
 						</div>
-						<div class="explore-featured" hidden>
-							<div class="explore-featured-main">
-								<div class="explore-featured-art">
-									<img class="explore-thumb" alt="">
-									<span class="explore-playlist-tag">PLAYLIST</span>
-								</div>
-								<div class="explore-featured-text">
-									<strong>300 bài FX Typography thiếu nhi</strong>
-									<span>Hướng dẫn miễn phí</span>
-								</div>
+						<div class="explore-featured">
+							<div class="explore-featured-text">
+								<strong>300 bài FX Typography thiếu nhi</strong>
+								<span>Hướng dẫn miễn phí</span>
 							</div>
-							<button class="explore-red" data-open="playlist"><svg class="play-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l8 5-8 5z"/></svg> Mở playlist trên YouTube</button>
+							<button type="button" class="explore-red" data-open="playlist"><svg class="play-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l8 5-8 5z"/></svg> Mở playlist trên YouTube</button>
 						</div>
-						<input class="explore-search" type="search" placeholder="Tìm bài hướng dẫn..." aria-label="Tìm bài hướng dẫn">
+						<input class="explore-search" type="search" placeholder="Tìm bài hướng dẫn…" aria-label="Tìm bài hướng dẫn" spellcheck="false">
 						<div class="explore-chips" role="group" aria-label="Chủ đề">
-							<button class="explore-chip is-active" data-topic="">Tất cả</button>
-							<button class="explore-chip" data-topic="Typography">Typography</button>
-							<button class="explore-chip" data-topic="Photoshop">Photoshop</button>
-							<button class="explore-chip" data-topic="Illustrator">Illustrator</button>
+							<button type="button" class="explore-chip is-active" data-topic="">Tất cả</button>
+							<button type="button" class="explore-chip" data-topic="Typography">Typography</button>
+							<button type="button" class="explore-chip" data-topic="Photoshop">Photoshop</button>
+							<button type="button" class="explore-chip" data-topic="Illustrator">Illustrator</button>
 						</div>
 						<p class="explore-state" role="status">Đang tải danh sách...</p>
 						<div class="explore-list"></div>
 						<p class="explore-note">Video mở bằng trình duyệt của bạn.</p>
-						<button class="explore-outline explore-red-outline" data-open="channel-videos">Xem tất cả hướng dẫn <svg class="ext-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3 7.5 8.5"/></svg></button>
+						<button type="button" class="explore-outline explore-red-outline" data-open="channel-videos">Xem tất cả hướng dẫn <svg class="ext-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></button>
 					</div>
 				</section>
 			</div>
@@ -373,6 +459,10 @@
 	<footer class="panel-footer">
 		<button type="button" class="diagnostics-link" onclick="scctlmFotoOpenDiagnostics()" title="Xem và sao chép thông tin cài đặt, lỗi gần đây để gửi cho SCCTLM">Chẩn đoán</button>
 	</footer>
+	<div class="panel-toast" hidden>
+		<div class="panel-status" role="status"></div>
+		<button type="button" class="panel-toast-close" aria-label="Đóng thông báo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+	</div>
 </div>
 <script type="text/javascript" src="./js/vendor/tweetnacl.min.js"></script>
 <script type="text/javascript" src="./js/release-keys.js"></script>
@@ -397,6 +487,9 @@
 <script type="text/javascript" src="./js/artboard-facebook-album-presets.js"></script>
 <script type="text/javascript" src="./js/artboard-layout.js"></script>
 	<script type="text/javascript" src="./js/artboard-tab.js"></script>
+<script type="text/javascript" src="./js/perspective-geometry.js"></script>
+<script type="text/javascript" src="./js/perspective-preview.js"></script>
+<script type="text/javascript" src="./js/perspective-tab.js"></script>
 <script type="text/javascript" src="./js/exif-frame-fields.js"></script>
 <script type="text/javascript" src="./js/exif-frame-layout.js"></script>
 <script type="text/javascript" src="./js/exif-frame-compose.js"></script>
@@ -416,9 +509,13 @@
 <script type="text/javascript" src="./js/slider-precision.js"></script>
 <script type="text/javascript" src="./js/color-presets.js"></script>
 <script type="text/javascript" src="./js/tab-switcher.js"></script>
+<script type="text/javascript" src="./js/tab-motion.js"></script>
+<script type="text/javascript" src="./js/segment-motion.js"></script>
 <script type="text/javascript" src="./js/section-collapse.js"></script>
 <script type="text/javascript" src="./js/retouch-more-toggle.js"></script>
+<script type="text/javascript" src="./js/eyecandy-chrome.js"></script>
 <script type="text/javascript" src="./js/before-after-state.js"></script>
+<script type="text/javascript" src="./js/button-flow.js"></script>
 <script type="text/javascript" src="./js/panel.js"></script>
 
 

@@ -1,8 +1,54 @@
 :root {
+    /* Chuẩn chung với SCCTLM_Vector (docs/design-guidelines.md): chữ, khoảng cách, chiều cao, bo góc, chuyển động */
+    --font-ui: "Segoe UI Variable Text", "Segoe UI", Tahoma, sans-serif;
+    --fs-xs: 10px;
+    --fs-sm: 11px;
+    --fs-md: 13px;
+    --fs-lg: 15px;
+    --fw-regular: 400;
+    --fw-strong: 600;
+    --fw-bold: 700;
+    --sp-1: 2px;
+    --sp-2: 4px;
+    --sp-3: 8px;
+    --sp-4: 12px;
+    --sp-5: 16px;
+    --card-pad: 10px;
+    --h-sm: 20px;
+    --h-md: 26px;
+    --h-lg: 32px;
+    --r-xs: 4px;
+    --r-sm: 6px;
+    --r-md: 8px;
+    --r-lg: 18px;
+    --r-full: 999px;
+    --lu-sw: 1.75;
+    --ease-out: cubic-bezier(.33, 1, .68, 1);
+    --ease-spring: cubic-bezier(.3, 1.35, .5, 1);
+    --ease-pop: cubic-bezier(.3, 1.7, .5, 1);
+    /* Bề mặt và control */
+    --field: #232323;
+    --surface: rgba(128, 128, 128, .10);
+    --surface-hover: rgba(128, 128, 128, .20);
+    --line: rgba(128, 128, 128, .28);
+    --control: #3f3f3f;
+    --control-hover: #4a4a4a;
+    --control-line: rgba(255, 255, 255, .08);
+    --select: #e4e4e2;
+    --select-ink: #151515;
+    --select-focus: #bdbdbb;
+    --commit: #44ba76;
+    --commit-hover: #4ed487;
+    --commit-ink: #04301a;
+    --err: #ff7378;
+    --err-soft: #ee8b78;
+    --tab-track: #464646;
+    --tab-track-hover: #515151;
+
     --panel-gap: 4px;
-    /* Nền xám theo giao diện tối của Adobe (Photoshop): panel #323232, ô nhập #262626; màu thương hiệu SCCTLM giữ nguyên cho điểm nhấn */
+    /* Tên token cũ trỏ về token chung để mọi selector hiện có theo bảng màu mới */
     --panel: #323232;
-    --background: #262626;
+    --background: var(--field);
     --card: #383838;
     --muted: #444444;
     --muted-2: #505050;
@@ -10,18 +56,18 @@
     --foreground: #e6e6e6;
     --border: #4a4a4a;
     --edge: #5a5a5a;
-    --ring: #15c671;
-    --primary: #15c671;
-    --primary-foreground: #000000;
+    --ring: var(--commit);
+    --primary: var(--commit);
+    --primary-foreground: var(--commit-ink);
     --secondary: #d3d3d7;
     --secondary-foreground: #000000;
     --destructive: #f50008;
-    --ink: #ffffff;
-    --on-ink: #000000;
+    --ink: var(--select);
+    --on-ink: var(--select-ink);
     --radius: 12px;
-    --r-pill: 999px;
-    --r-card: 16px;
-    --t-micro: 120ms;
+    --r-pill: var(--r-full);
+    --r-card: var(--r-lg);
+    --t-micro: 150ms;
     --green: #15c671;
     --blue: #139bd3;
     --rose: #f50008;
@@ -33,107 +79,160 @@
     --black: #000000;
 }
 
+::selection { background: var(--commit); color: var(--commit-ink); }
+html::-webkit-scrollbar, body::-webkit-scrollbar { width: 4px; height: 4px; }
+html::-webkit-scrollbar-track, body::-webkit-scrollbar-track { background: transparent; }
+html::-webkit-scrollbar-thumb, body::-webkit-scrollbar-thumb { border-radius: 2px; background: rgba(255, 255, 255, .18); }
+html::-webkit-scrollbar-thumb:hover, body::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, .32); }
+
 body {
     overflow-x: hidden;
     overflow-y: auto;
+    color: var(--foreground);
+    font: var(--fw-regular) var(--fs-sm)/1.45 var(--font-ui);
 }
 
-/* --- Header: tên + phiên bản, nút Cập nhật và Nạp lại --- */
+/* --- Header phẳng 1 dòng kiểu .brand của SCCTLM_Vector: logo, wordmark + phiên bản, 3 nút icon --- */
 .panel-header {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-bottom: 4px;
-    padding: 8px 10px;
-    border: 1px solid var(--edge);
-    border-radius: 16px;
-    background: var(--card);
+    margin-bottom: 6px;
+    padding: 2px 0;
 }
 .panel-logo {
-    flex: 0 0 34px;
-    width: 34px;
-    height: 34px;
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
 }
 .panel-brand {
+    display: flex;
     flex: 1;
+    align-items: baseline;
+    gap: 6px;
     min-width: 0;
     overflow: hidden;
     white-space: nowrap;
-    text-overflow: ellipsis;
 }
 .panel-title {
     overflow: hidden;
-    color: #ffffff;
-    font: 600 13px/17px "Segoe UI", Tahoma, sans-serif;
-    text-overflow: ellipsis;
-}
-.panel-tagline {
-    overflow: hidden;
-    color: var(--muted-foreground);
-    font: 400 11px/14px "Segoe UI", Tahoma, sans-serif;
-    text-overflow: ellipsis;
-}
-.panel-version {
-    margin-right: 4px;
     color: var(--foreground);
-    font-weight: 500;
+    font: var(--fw-regular) var(--fs-md)/18px var(--font-ui);
+    letter-spacing: .01em;
+    text-overflow: ellipsis;
 }
-.panel-version:not(:empty)::after { content: " ·"; color: var(--muted-foreground); font-weight: 400; }
+.panel-title b { font-weight: var(--fw-bold); color: #ffffff; }
+.panel-version {
+    flex: none;
+    color: var(--muted-foreground);
+    font: var(--fw-regular) var(--fs-xs)/14px var(--font-ui);
+    opacity: .85;
+}
+.panel-version:empty { display: none; }
 .icon-button {
     position: relative;
     display: inline-flex;
-    flex: 0 0 32px;
+    flex: 0 0 24px;
     align-items: center;
     justify-content: center;
-    width: 32px;
-    height: 32px;
+    width: 24px;
+    height: 24px;
     margin: 0;
     padding: 0;
-    border: 1px solid var(--edge);
-    border-radius: 999px;
-    background: var(--background);
-    color: #a8a8a8;
+    border: 0;
+    border-radius: var(--r-sm);
+    background: transparent;
+    color: var(--muted-foreground);
     cursor: pointer;
-    transition: color 120ms, background 120ms, border-color 120ms;
+    transition: color 140ms, background-color 140ms;
 }
 .icon-button svg {
-    width: 16px;
-    height: 16px;
+    width: 15px;
+    height: 15px;
     fill: none;
     stroke: currentColor;
-    stroke-width: 1.6;
+    stroke-width: 1.75;
     stroke-linecap: round;
     stroke-linejoin: round;
 }
-.icon-button:hover { color: var(--foreground); background: var(--muted); border-color: var(--muted-2); }
+.icon-button:hover { color: var(--foreground); background: var(--surface-hover); }
 .icon-button:active { transform: translateY(1px); }
 .icon-button[disabled] { opacity: .45; cursor: default; }
-/* Có bản phát hành mới: viền + chấm xanh lá */
-.update-button.has-update { color: var(--green); border-color: var(--edge); }
+/* Có bản phát hành mới: chấm xanh lá */
+.update-button.has-update { color: var(--green); }
 .update-button.has-update::after {
     content: "";
     position: absolute;
-    top: -3px;
-    right: -3px;
-    width: 7px;
-    height: 7px;
+    top: 1px;
+    right: 1px;
+    width: 6px;
+    height: 6px;
     border: 1px solid var(--panel);
     border-radius: 50%;
     background: var(--green);
 }
-.update-button.working svg { animation: scctlm-foto-pulse 1s ease-in-out infinite; }
-@keyframes scctlm-foto-pulse { 50% { opacity: .3; } }
-.panel-status {
-    margin: 5px 1px 0;
-    padding: 5px 8px;
-    border-radius: 12px;
-    background: var(--background);
-    color: var(--muted-foreground);
-    font: 11px/14px "Segoe UI", Tahoma, sans-serif;
-    white-space: pre-line;
+/* --- Toast thông báo nổi ở đáy panel, tự nâng lên trên footer dính (js/panel.js) --- */
+.panel-toast {
+    position: fixed;
+    left: 8px;
+    right: 8px;
+    bottom: var(--toast-bottom, 8px);
+    z-index: 900;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 9px 10px 9px 12px;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--commit);
+    border-radius: var(--r-md);
+    background: var(--card);
+    color: var(--foreground);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), bottom 180ms var(--ease-out);
 }
-.panel-status[hidden] { display: none; }
-.panel-status.is-error { color: #fca5a5; background: rgba(239, 68, 68, .14); }
+.panel-toast.is-in { opacity: 1; transform: translateY(0); }
+.panel-toast[hidden] { display: none; }
+.panel-toast[data-kind="error"] { border-left-color: var(--err); }
+.panel-status {
+    flex: 1;
+    min-width: 0;
+    color: var(--foreground);
+    font: var(--fw-regular) var(--fs-sm)/1.45 var(--font-ui);
+    white-space: pre-line;
+    word-break: break-word;
+    user-select: text;
+}
+.panel-status.is-error { color: #fca5a5; }
+.panel .panel-toast-close {
+    display: inline-flex;
+    float: none;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    margin: -2px -2px 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--r-full);
+    background: transparent;
+    box-shadow: none;
+    color: var(--muted-foreground);
+    cursor: pointer;
+    transition: background-color 150ms, color 150ms, transform 50ms;
+}
+.panel .panel-toast-close svg {
+    width: 12px;
+    height: 12px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+}
+.panel .panel-toast-close:hover { background: var(--surface-hover); color: var(--foreground); }
+.panel .panel-toast-close:active { transform: translateY(1px); }
 
 .panel {
     display: block;
@@ -203,7 +302,7 @@ button:active {
     border-radius: 6px  !important;
     box-shadow: inset 0 1px rgba(255, 255, 255, 0.15), inset 0 -1px rgba(0, 0, 0, 0.16)  !important;
     color: #fff  !important;
-    font: 500 11px/23px "Segoe UI", Tahoma, sans-serif  !important;
+    font: var(--fw-strong) var(--fs-sm)/23px var(--font-ui)  !important;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -253,10 +352,10 @@ button:active {
 .group {
     --btn-bg: transparent;
     --btn-line: var(--edge);
-    margin-top: 8px;
-    padding: 10px 10px 11px;
-    border: 1px solid var(--edge);
-    border-radius: 16px;
+    margin-top: 7px;
+    padding: var(--card-pad);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
     background: var(--card);
 }
 .tab-pane > .group:first-child { margin-top: 6px; }
@@ -269,8 +368,8 @@ button:active {
     gap: 6px;
     margin: 0 0 8px;
     color: #ffffff;
-    font: 600 11.5px/16px "Segoe UI", Tahoma, sans-serif;
-    letter-spacing: .6px;
+    font: var(--fw-strong) var(--fs-lg)/20px var(--font-ui);
+    letter-spacing: 0;
     cursor: pointer;
     user-select: none;
 }
@@ -302,7 +401,7 @@ button:active {
     background: var(--btn-bg)  !important;
     box-shadow: inset 0 0 0 1px var(--btn-line)  !important;
     color: #ffffff  !important;
-    font: 500 11px/28px "Segoe UI", Tahoma, sans-serif  !important;
+    font: var(--fw-strong) var(--fs-sm)/28px var(--font-ui)  !important;
 }
 .group .action-grid > button:hover {
     background: var(--muted)  !important;
@@ -317,19 +416,19 @@ button:active {
     display: block;
     float: none;
     width: 100%  !important;
-    height: 34px  !important;
+    height: var(--h-lg)  !important;
     margin: 0 0 8px  !important;
     border: 0  !important;
     border-radius: 999px !important;
     background: var(--primary)  !important;
     box-shadow: none  !important;
     color: var(--primary-foreground)  !important;
-    font: 600 13px/34px "Segoe UI", Tahoma, sans-serif  !important;
+    font: var(--fw-strong) var(--fs-md)/var(--h-lg) var(--font-ui)  !important;
     cursor: pointer;
     transition: filter 120ms, transform 120ms;
 }
-.group > .btn-primary:hover { filter: none; opacity: .9; }
-.group > .btn-primary:active { transform: translateY(1px); opacity: .8; }
+.group > .btn-primary:hover { filter: none; background: var(--commit-hover) !important; }
+.group > .btn-primary:active { transform: translateY(1px); }
 .group > .btn-primary:focus { outline: none; }
 
 /* --- Nhóm Retouch: nút chính xanh dương + lưới 3x3 icon trên chữ --- */
@@ -338,17 +437,18 @@ button:active {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    height: 36px  !important;
+    height: var(--h-lg)  !important;
     margin-bottom: 8px  !important;
     box-shadow: none  !important;
-    font: 600 14px/36px "Segoe UI", Tahoma, sans-serif  !important;
+    font: var(--fw-strong) var(--fs-md)/var(--h-lg) var(--font-ui)  !important;
 }
 .group-retouch > .btn-primary em {
     font-style: normal;
-    font-weight: 500;
+    font-weight: 400;
     opacity: .75;
 }
-.group-retouch .tool-icon {
+.group-retouch .tool-icon,
+.group-effects .tool-icon {
     width: 22px;
     height: 22px;
     flex: none;
@@ -359,7 +459,8 @@ button:active {
     stroke-linejoin: round;
 }
 .group-retouch > .btn-primary .tool-icon { width: 22px; height: 22px; }
-.group-retouch .action-grid { gap: 6px; }
+.group-retouch .action-grid,
+.group-effects .action-grid { gap: 6px; }
 .group-retouch .action-grid + .action-grid { margin-top: 6px; }
 .group-retouch .action-grid[hidden] { display: none; }
 .group-retouch > .retouch-more {
@@ -370,7 +471,7 @@ button:active {
     justify-content: center;
     gap: 6px;
     width: 100%;
-    height: 36px;
+    height: var(--h-lg);
     margin: 6px 0 0;
     padding: 0 12px;
     border: 0;
@@ -378,7 +479,7 @@ button:active {
     background: transparent;
     box-shadow: inset 0 0 0 1px var(--edge);
     color: #ffffff;
-    font: 500 12px/16px "Segoe UI", Tahoma, sans-serif;
+    font: var(--fw-strong) var(--fs-sm)/16px var(--font-ui);
     cursor: pointer;
     transition: background 160ms, box-shadow 160ms;
 }
@@ -391,7 +492,8 @@ button:active {
 .group-retouch > .retouch-more:hover { background: var(--muted); box-shadow: inset 0 0 0 1px var(--muted-2); }
 .group-retouch > .retouch-more:active { transform: scale(.98); }
 .group-retouch .retouch-more + .action-grid { margin-top: 6px; }
-.group-retouch .action-grid > button {
+.group-retouch .action-grid > button,
+.group-effects .action-grid > button {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
@@ -406,21 +508,27 @@ button:active {
     background: transparent  !important;
     box-shadow: inset 0 0 0 1px var(--edge)  !important;
     white-space: nowrap;
-    font: 500 11px/16px "Segoe UI", Tahoma, sans-serif  !important;
+    font: var(--fw-strong) var(--fs-sm)/16px var(--font-ui)  !important;
 }
-.group-retouch .action-grid > button .tool-icon { width: 16px; height: 16px; }
-.group-retouch .action-grid > button {
+.group-retouch .action-grid > button .tool-icon,
+.group-effects .action-grid > button .tool-icon { width: 16px; height: 16px; }
+.group-retouch .action-grid > button,
+.group-effects .action-grid > button {
     position: relative;
     transition: transform 160ms cubic-bezier(.2, .8, .2, 1), background 160ms, box-shadow 160ms, color 160ms  !important;
 }
-.group-retouch .tool-icon { transition: transform 200ms cubic-bezier(.3, 1.4, .5, 1), color 160ms; }
-.group-retouch .action-grid > button:hover {
+.group-retouch .tool-icon,
+.group-effects .tool-icon { transition: transform 200ms cubic-bezier(.3, 1.4, .5, 1), color 160ms; }
+.group-retouch .action-grid > button:hover,
+.group-effects .action-grid > button:hover {
     background: var(--muted)  !important;
     box-shadow: inset 0 0 0 1px var(--muted-2)  !important;
     color: var(--foreground)  !important;
 }
-.group-retouch .action-grid > button:hover .tool-icon { transform: scale(1.1); }
-.group-retouch .action-grid > button:active { transform: scale(.98); }
+.group-retouch .action-grid > button:hover .tool-icon,
+.group-effects .action-grid > button:hover .tool-icon { transform: scale(1.1); }
+.group-retouch .action-grid > button:active,
+.group-effects .action-grid > button:active { transform: scale(.98); }
 .group-retouch .action-grid > button[aria-pressed="true"] { background: var(--rose) !important; box-shadow: none !important; color: #fff !important; }
 .group-retouch > .btn-primary:active { transform: translateY(1px); }
 
@@ -441,15 +549,15 @@ button:active {
     justify-content: center;
     gap: 6px;
     min-width: 0;
-    height: 36px;
+    height: var(--h-lg);
     border-radius: 999px;
-    background: #2f6fe4;
-    color: #fff;
-    font: 600 13px/36px "Segoe UI", Tahoma, sans-serif;
+    background: var(--commit);
+    color: var(--commit-ink);
+    font: var(--fw-strong) var(--fs-md)/var(--h-lg) var(--font-ui);
     transition: opacity 120ms, transform 120ms;
 }
-.create-btn:hover { opacity: .9; }
-.create-btn:active { opacity: .8; transform: translateY(1px); }
+.group .create-row > .create-btn:hover { background: var(--commit-hover); }
+.create-btn:active { transform: translateY(1px); }
 .create-btn svg, .create-key svg {
     flex: none;
     width: 16px;
@@ -466,13 +574,13 @@ button:active {
     align-items: center;
     justify-content: center;
     width: 46px;
-    height: 36px;
+    height: var(--h-lg);
     box-sizing: border-box;
     border-radius: 999px;
     background: transparent;
     box-shadow: inset 0 0 0 1px var(--btn-line);
     color: var(--muted-foreground);
-    font: 600 12px/36px "Segoe UI", Tahoma, sans-serif;
+    font: var(--fw-strong) var(--fs-sm)/var(--h-lg) var(--font-ui);
     transition: color 140ms, box-shadow 140ms, background 140ms;
 }
 .group .create-row > .create-key:hover { color: #fff; box-shadow: inset 0 0 0 1px var(--muted-2); }
@@ -489,25 +597,26 @@ button:active {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 16px;
-    background: rgba(0, 0, 0, .55);
+    padding: 12px;
+    background: rgba(0, 0, 0, .52);
 }
 .scctlm-foto-dialog-box {
     width: 100%;
     max-width: 280px;
     max-height: 100%;
     overflow-y: auto;
-    padding: 16px;
+    padding: 14px;
     box-sizing: border-box;
-    border-radius: var(--r-card);
-    background: var(--card);
-    box-shadow: inset 0 0 0 1px var(--edge);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--panel);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .45);
     color: var(--foreground);
-    font: 12px/1.5 "Segoe UI", Tahoma, sans-serif;
+    font: var(--fw-regular) var(--fs-sm)/1.5 var(--font-ui);
 }
-.scctlm-foto-dialog-box.is-error { box-shadow: inset 0 0 0 1px var(--destructive); }
-.scctlm-foto-dialog-box strong { display: block; margin-bottom: 6px; font-size: 13px; }
-.scctlm-foto-dialog-box.is-error strong { color: var(--destructive); }
+.scctlm-foto-dialog-box.is-error { border-color: var(--err); }
+.scctlm-foto-dialog-box strong { display: block; margin-bottom: 6px; font-size: var(--fs-lg); font-weight: var(--fw-strong); }
+.scctlm-foto-dialog-box.is-error strong { color: var(--err); }
 .scctlm-foto-dialog-box p { margin: 0 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .scctlm-foto-dialog-actions { display: flex; gap: 8px; }
 .scctlm-foto-dialog-actions button {
@@ -515,25 +624,26 @@ button:active {
     flex: 1 1 0;
     width: auto !important;
     min-width: 0;
-    height: 32px !important;
+    height: var(--h-lg) !important;
     margin: 0 !important;
     padding: 0 12px !important;
     border: 0 !important;
-    border-radius: var(--r-pill) !important;
-    background: transparent !important;
-    box-shadow: inset 0 0 0 1px var(--btn-line, var(--edge)) !important;
+    border-radius: var(--r-full) !important;
+    background: var(--control) !important;
+    box-shadow: inset 0 0 0 1px var(--line) !important;
     color: var(--foreground) !important;
-    font: 600 12px/32px "Segoe UI", Tahoma, sans-serif !important;
+    font: var(--fw-strong) var(--fs-md)/var(--h-lg) var(--font-ui) !important;
     white-space: nowrap;
     cursor: pointer;
+    transition: background-color 150ms, color 150ms;
 }
-.scctlm-foto-dialog-actions button:hover { background: var(--muted) !important; }
+.scctlm-foto-dialog-actions button:hover { background: var(--surface-hover) !important; }
 .scctlm-foto-dialog-actions button.is-primary {
-    background: var(--secondary) !important;
+    background: var(--commit) !important;
     box-shadow: none !important;
-    color: var(--secondary-foreground) !important;
+    color: var(--commit-ink) !important;
 }
-.scctlm-foto-dialog-actions button.is-primary:hover { background: var(--white) !important; }
+.scctlm-foto-dialog-actions button.is-primary:hover { background: var(--commit-hover) !important; }
 @keyframes scctlm-foto-listening {
     50% { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .6); }
 }
@@ -570,79 +680,139 @@ button:active {
     line-height: 25px  !important;
 }
 
-/* --- Thanh tab: Retouch / Artboard / Khám phá / Ủng Hộ --- */
+/* --- Thanh tab: tab đang chọn giãn ra và hiện nhãn, tab khác chỉ còn icon màu định danh (js/tab-motion.js) --- */
 .tab-bar {
+    --tab-pad: 4px;
+    --tab-dur: 300ms;
+    --tab-ease: var(--ease-out);
     display: flex;
-    gap: 2px;
+    gap: 0;
     margin: 8px 0 0;
-    padding: 3px;
-    border-radius: 16px;
-    background: var(--muted);
+    padding: var(--tab-pad);
+    border: 0;
+    border-radius: var(--r-full);
+    background: var(--tab-track);
 }
 .tab-bar .tab-button {
+    --tc: var(--tab-track);
     position: relative;
     display: inline-flex;
-    flex: 1 1 0;
-    flex-direction: column;
+    flex: 0 0 38px;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: 0;
     min-width: 0;
-    height: 50px;
+    width: auto;
+    height: 30px;
     margin: 0;
-    padding: 6px 4px 10px;
+    padding: 0 6px;
+    overflow: hidden;
     border: 0;
-    border-radius: 12px;
+    border-radius: var(--r-full);
     background: transparent;
-    color: var(--muted-foreground);
-    font: 500 11px/13px "Segoe UI", Tahoma, sans-serif;
-    text-transform: capitalize;
+    font: var(--fw-strong) var(--fs-sm)/30px var(--font-ui);
     white-space: nowrap;
     cursor: pointer;
-    transition: color 150ms, background 150ms, box-shadow 150ms;
+    transition: flex-grow var(--tab-dur) var(--tab-ease), padding var(--tab-dur) var(--tab-ease), background-color 150ms ease, color 200ms ease;
 }
-.tab-bar .tab-icon {
-    width: 20px;
-    height: 20px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.75;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-/* Chấm nhỏ dưới tab đang chọn */
-.tab-bar .tab-button::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: 4px;
-    width: 4px;
-    height: 4px;
-    border-radius: 12px;
-    background: var(--on-ink);
-    transform: translateX(-50%) scale(0);
-    transition: transform 150ms ease;
-}
-.tab-bar .tab-button:not(.is-active):hover { color: var(--foreground); background: var(--muted-2); }
+.tab-bar .tab-button.is-active { flex: 1 1 38px; padding: 0 10px; }
+.tab-bar.is-idle .tab-button { flex: 1 1 38px; }
+.tab-bar .tab-button[data-tab="retouch"] { color: #4cc479; }
+.tab-bar .tab-button[data-tab="artboard"] { color: #5cd2ef; }
+.tab-bar .tab-button[data-tab="perspective"] { color: #d88bf0; }
+.tab-bar .tab-button[data-tab="frame"] { color: #ee8b78; }
+.tab-bar .tab-button[data-tab="explore"] { color: #b8ee8a; }
+.tab-bar .tab-button:not(.is-active):hover { --tc: var(--tab-track-hover); background: var(--tab-track-hover); }
+/* Chưa có pill (script chưa nạp): tab đang chọn tự tô nền màu của nó */
+.tab-bar .tab-button.is-active { color: var(--select-ink); background: var(--tc-on, #4cc479); }
+.tab-bar .tab-button[data-tab="retouch"] { --tc-on: #4cc479; }
+.tab-bar .tab-button[data-tab="artboard"] { --tc-on: #5cd2ef; }
+.tab-bar .tab-button[data-tab="perspective"] { --tc-on: #d88bf0; }
+.tab-bar .tab-button[data-tab="frame"] { --tc-on: #ee8b78; }
+.tab-bar .tab-button[data-tab="explore"] { --tc-on: #b8ee8a; }
 .tab-bar .tab-button:focus { outline: none; }
 /* Chuột không vẽ viền focus; vòng focus bàn phím nằm ở css/focus-ring.css */
 :focus { outline: none; }
-.tab-bar .tab-button.is-active {
-    color: var(--on-ink);
-    background: var(--ink);
+.tab-bar .tab-icon,
+.tab-bar svg.tab-ic {
+    display: block;
+    flex: none;
+    width: 19px;
+    height: 19px;
+    margin: -2px 0;
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
-.tab-bar .tab-button.is-active::after { transform: translateX(-50%) scale(1); }
+.tab-bar .tab-label {
+    display: inline-block;
+    max-width: 0;
+    margin-left: 0;
+    overflow: hidden;
+    opacity: 0;
+    text-overflow: ellipsis;
+    transition: max-width var(--tab-dur) var(--tab-ease), margin-left var(--tab-dur) var(--tab-ease), opacity 180ms ease;
+}
+.tab-bar .tab-button.is-active .tab-label {
+    max-width: 140px;
+    margin-left: 5px;
+    opacity: 1;
+    transition: max-width var(--tab-dur) var(--tab-ease), margin-left var(--tab-dur) var(--tab-ease), opacity 200ms 80ms ease;
+}
+/* Pill màu trượt (js/tab-motion.js) nằm dưới các nút */
+.tab-bar.has-pill { position: relative; isolation: isolate; }
+.tab-bar .tab-pill {
+    position: absolute;
+    top: var(--tab-pad);
+    bottom: var(--tab-pad);
+    left: 0;
+    z-index: 0;
+    width: 0;
+    border-radius: var(--r-full);
+    pointer-events: none;
+    will-change: transform, width;
+    transition: background-color 250ms ease, opacity 200ms ease;
+}
+.tab-bar .tab-pill.no-anim { transition: none; }
+.tab-bar .tab-pill.is-off { opacity: 0; }
+.tab-bar.has-pill .tab-button { z-index: 1; }
+.tab-bar.has-pill .tab-button.is-active,
+.tab-bar.has-pill .tab-button.is-active:hover { background: transparent; }
+/* Icon 2 lớp: tab chưa chọn hiện lớp đặc màu định danh, tab đang chọn hiện lớp nét màu tối trên pill */
+.tab-bar svg.ti * { transform-box: fill-box; transform-origin: center; }
+.tab-bar svg.ti .ti-o, .tab-bar svg.ti .ti-f { transition: opacity 180ms ease; }
+.tab-bar .tab-button:not(.is-active) svg.ti .ti-o { opacity: 0; }
+.tab-bar .tab-button.is-active svg.ti .ti-f { opacity: 0; }
+.tab-bar .tab-button:not(.is-active) svg.ti { transition: transform 150ms ease; }
+.tab-bar .tab-button:not(.is-active):hover svg.ti { transform: translateY(-1.5px); }
+.tab-bar .tab-button.is-active svg.ti .ti-o .ti-shape { animation: ti-fill 300ms ease-out both; }
+.tab-bar .tab-button.is-active[data-tab="retouch"] svg.ti .ti-o .ti-detail { animation: ti-twinkle 500ms 120ms var(--ease-pop) both; }
+.tab-bar .tab-button.is-active[data-tab="artboard"] svg.ti .ti-o .ti-back { animation: ti-back 450ms cubic-bezier(.3, 1.4, .5, 1) both; }
+.tab-bar .tab-button.is-active[data-tab="artboard"] svg.ti .ti-o .ti-shape { animation: ti-front 450ms cubic-bezier(.3, 1.4, .5, 1) both; }
+.tab-bar .tab-button.is-active[data-tab="perspective"] svg.ti .ti-o .ti-detail { stroke-dasharray: 22; animation: ti-dash 400ms 150ms ease-out both; }
+.tab-bar .tab-button.is-active[data-tab="frame"] svg.ti .ti-o .ti-detail { animation: ti-up 500ms cubic-bezier(.3, 1.5, .5, 1) both; }
+.tab-bar .tab-button.is-active[data-tab="explore"] svg.ti .ti-o .ti-detail { animation: ti-spin 600ms cubic-bezier(.3, 1.3, .5, 1) both; }
+@keyframes ti-fill { from { transform: scale(.35); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes ti-twinkle { 0% { transform: scale(.3) rotate(-45deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes ti-back { from { transform: translate(3px, 3px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes ti-front { from { transform: translate(-3px, -3px) scale(.9); } to { transform: none; } }
+@keyframes ti-dash { from { stroke-dashoffset: 22; } to { stroke-dashoffset: 0; } }
+@keyframes ti-up { from { transform: translateY(5px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes ti-spin { from { transform: rotate(-200deg) scale(.6); } to { transform: rotate(0) scale(1); } }
 .tab-empty {
     margin: 14px 4px;
     color: var(--muted-foreground);
-    font: 11px/16px "Segoe UI", Tahoma, sans-serif;
+    font: var(--fw-regular) var(--fs-sm)/16px var(--font-ui);
     text-align: center;
 }
 
 /* --- Tab Ủng Hộ --- */
-.support-card { padding: 10px 4px 2px; text-align: center; font-family: "Segoe UI", Tahoma, sans-serif; }
+.support-card { padding: 10px 4px 2px; text-align: center; font-family: var(--font-ui); }
 .support-mug { display: block; width: 76px; height: 76px; margin: 0 auto 4px; }
-.support-title { margin: 0; color: var(--white); font: 600 18px/22px "Segoe UI", Tahoma, sans-serif; }
+.support-title { margin: 0; color: var(--white); font: var(--fw-strong) var(--fs-lg)/20px var(--font-ui); }
 .support-text { margin: 6px 4px 10px; color: #9aa0ac; font-size: 11px; line-height: 15px; }
 .support-qr {
     width: 160px;
@@ -679,8 +849,8 @@ button:active {
     width: 100%;
     height: 76px;
     margin-top: 8px;
-    border: 1px solid var(--edge);
-    border-radius: 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
     background: var(--background);
 }
 .slider-row {
@@ -689,7 +859,7 @@ button:active {
     gap: 8px;
     margin-top: 8px;
     color: #d3d3d7;
-    font: 11.5px/16px "Segoe UI", Tahoma, sans-serif;
+    font: var(--fw-regular) var(--fs-sm)/16px var(--font-ui);
 }
 .slider-row > span { flex: 0 0 34px; }
 .slider-icon {
@@ -759,7 +929,7 @@ button:active {
     --fill: 50%;
     flex: 1;
     min-width: 0;
-    height: 14px;
+    height: 18px;
     margin: 0;
     background: transparent;
     -webkit-appearance: none;
@@ -772,27 +942,30 @@ button:active {
     background: linear-gradient(to right, var(--primary) var(--fill), var(--muted) var(--fill));
 }
 .slider-row > input[type="range"]::-webkit-slider-thumb {
-    width: 14px;
-    height: 14px;
-    margin-top: -5px;
+    width: 15px;
+    height: 15px;
+    margin-top: -5.5px;
     border-radius: 50%;
-    background: var(--ink);
-    box-shadow: 0 0 0 2px var(--card);
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .4);
+    transition: transform .1s;
     -webkit-appearance: none;
 }
+.slider-row > input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+.slider-row > input[type="range"]::-webkit-slider-thumb:active { transform: scale(1.05); }
 
 /* --- Rim Light + Brush Lab: ô màu dạng viên thuốc, mã hex, hút màu, màu mẫu --- */
 .group .rim-hex, .group .brush-hex {
     flex: 1;
     min-width: 0;
-    height: 34px;
+    height: var(--h-md);
     margin: 0;
     padding: 0 12px;
     border: 1px solid var(--btn-line);
     border-radius: 999px;
     background: var(--card);
     color: #ffffff;
-    font: 500 12px "Segoe UI", Tahoma, sans-serif;
+    font: var(--fw-strong) var(--fs-sm) var(--font-ui);
     box-sizing: border-box;
 }
 .group .rim-hex:focus, .group .brush-hex:focus { outline: none; border-color: var(--muted-foreground); }
@@ -801,7 +974,7 @@ button:active {
     float: none;
     flex: 0 0 42px;
     width: 42px;
-    height: 34px;
+    height: var(--h-md);
     margin: 0;
     padding: 0;
     border: 1px solid var(--btn-line);
@@ -834,7 +1007,7 @@ button:active {
     position: relative;
     flex: 1;
     min-width: 0;
-    height: 34px;
+    height: var(--h-md);
     border-radius: 999px;
     box-shadow: 0 0 0 1px var(--btn-line);
     display: flex;
@@ -889,4 +1062,55 @@ button:active {
 .play-icon { fill: currentColor; stroke: none; }
 .ab-footer, .exif-frame .ef-footer { position: sticky; bottom: 0; z-index: 2; background: var(--panel); padding-bottom: 6px; }
 
-.panel-header .icon-button { flex-basis: 28px; width: 28px; height: 28px; }
+/* --- Pill trượt cho nhóm nút chọn một (js/segment-motion.js): Artboard, Phối cảnh, Watermark --- */
+.has-seg-pill { position: relative; isolation: isolate; }
+.has-seg-pill > .seg-pill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    width: 0;
+    border-radius: var(--r-full);
+    background: var(--select);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .28);
+    pointer-events: none;
+    transition: transform 340ms var(--ease-spring), width 340ms var(--ease-spring), opacity 200ms ease;
+}
+.has-seg-pill > .seg-pill.no-anim { transition: none; }
+.has-seg-pill > .seg-pill.is-off { opacity: 0; }
+.panel .has-seg-pill > button:not(.seg-pill) {
+    position: relative;
+    z-index: 1;
+    transition: color 200ms ease, background-color 180ms ease, transform 380ms var(--ease-pop);
+}
+.panel .has-seg-pill > button.is-active:not(.seg-pill),
+.panel .has-seg-pill > button.is-active:not(.seg-pill):hover { background: transparent; box-shadow: none; }
+.panel .has-seg-pill > button:not(.seg-pill):active:not(:disabled) { transform: scale(.92); transition-duration: 200ms, 180ms, 80ms; }
+.ab-segment > button, .persp-segment > button, .ef-segment > button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+    padding: 0 4px;
+}
+svg.seg-ic {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transform-origin: center;
+}
+svg.seg-ic.seg-reset { animation: none !important; }
+svg.seg-ic.seg-kick { animation: seg-kick .45s cubic-bezier(.3, 1.8, .5, 1); }
+@keyframes seg-kick { 0% { transform: scale(.6); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+/* Chip rời (lọc khổ, chủ đề, màu): nhấn xuống thu nhỏ */
+.panel .ab-chip, .panel .explore-chip, .panel .cp-chip { transition: background 150ms ease, border-color 150ms ease, color 150ms ease, transform 380ms var(--ease-pop); }
+.panel .ab-chip:active, .panel .explore-chip:active, .panel .cp-chip:active { transform: scale(.92); transition-duration: 150ms, 150ms, 150ms, 80ms; }
+/* Số đổi liên tục không rung ngang */
+.slider-row > output, .slider-row > .slider-value-edit, .panel input[type="number"], .persp-color em, .panel-version { font-variant-numeric: tabular-nums; }

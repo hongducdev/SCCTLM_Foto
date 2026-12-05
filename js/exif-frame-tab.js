@@ -24,13 +24,23 @@
 
     // done({ w, h, tags }) hoặc done(null) sau khi đã báo lỗi
     function readDocument(done) {
-        cs.evalScript('typeof $._ext_EXIFFRAME=="object"?$._ext_EXIFFRAME.read():"SCCTLM_MISSING"', function (res) {
-            if (res === 'SCCTLM_NO_DOCUMENT') { status('Hãy mở ảnh trong Photoshop trước.', true); done(null); return; }
-            var size = SIZE_LINE.exec(String(res));
-            if (!size) { status(window.scctlmFotoErrorLine(res, { source: 'command', label: 'Đọc thông tin ảnh' }), true); done(null); return; }
-            state.doc = { w: parseInt(size[1], 10), h: parseInt(size[2], 10) };
-            done({ w: state.doc.w, h: state.doc.h, tags: fields.parseTags(String(res).slice(size[0].length)) });
-        });
+        if (ui.reload) ui.reload.classList.add('is-loading');
+        function finish(doc) {
+            if (ui.reload) ui.reload.classList.remove('is-loading');
+            done(doc);
+        }
+        try {
+            cs.evalScript('typeof $._ext_EXIFFRAME=="object"?$._ext_EXIFFRAME.read():"SCCTLM_MISSING"', function (res) {
+                if (res === 'SCCTLM_NO_DOCUMENT') { status('Hãy mở ảnh trong Photoshop trước.', true); finish(null); return; }
+                var size = SIZE_LINE.exec(String(res));
+                if (!size) { status(window.scctlmFotoErrorLine(res, { source: 'command', label: 'Đọc thông tin ảnh' }), true); finish(null); return; }
+                state.doc = { w: parseInt(size[1], 10), h: parseInt(size[2], 10) };
+                finish({ w: state.doc.w, h: state.doc.h, tags: fields.parseTags(String(res).slice(size[0].length)) });
+            });
+        } catch (e) {
+            status(window.scctlmFotoErrorLine(e, { source: 'command', label: 'Đọc thông tin ảnh' }), true);
+            finish(null);
+        }
     }
 
     function refreshSettings() {

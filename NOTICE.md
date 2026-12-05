@@ -28,6 +28,8 @@ Copyright (c) 2026 hongducdev. All rights reserved.
 |---|---|---|
 | `js/vendor/tweetnacl.min.js` | TweetNaCl.js 1.0.3 | Unlicense (xem `js/vendor/tweetnacl.NOTICE.txt`) |
 | `js/CSInterface.js` | Adobe CEP | Giấy phép của Adobe, kèm trong file |
+| `js/tab-motion.js`, `js/segment-motion.js`, `js/button-flow.js`, `js/artboard-tab.js`, `css/artboard.css`, `css/button-flow.css`; token và quy tắc chuyển động trong `css/layout.css` | Chuyển thể từ [SCCTLM_Vector](https://github.com/SCCTLM/SCCTLM_Vector) @ `956385e` (`src/app/tab-icons.js`, `seg-motion.js`, `btn-flow.js`, `btn-flow.css`, `artboard-v2.js`, `artboard-v2.css`, `ui-standard.css`, `layout-tweaks.css`, `panel.css`, `relink.css`, `notice-launcher.js`, `docs/DESIGN.md`); đã sửa để chạy với DOM và cầu nối lệnh của panel này | Apache License 2.0 |
+| Path icon inline trong `index.html`, `js/tab-motion.js`, `js/button-flow.js` | [Lucide Icons](https://lucide.dev) (một số icon tab vẽ mới theo khung Lucide) | ISC, Copyright (c) Lucide Contributors |
 
 ## 3. Mã có nguồn gốc từ một plugin gốc — **không** thuộc phần được cấp ở mục 1
 

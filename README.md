@@ -13,7 +13,7 @@
 
 </div>
 
-**SCCTLM_Foto** (_Sáng chơi chữ · Tối làm màu_) là CEP Extension cho Photoshop, gom quy trình làm đẹp chân dung, ảnh cưới, thời trang và thumbnail vào một panel 4 tab: **Retouch**, **Artboard**, **Watermark**, **Khám phá**, cùng mục **Ủng hộ** trên thanh tiêu đề.
+**SCCTLM_Foto** (_Sáng chơi chữ · Tối làm màu_) là CEP Extension cho Photoshop, gom quy trình làm đẹp chân dung, ảnh cưới, thời trang và thumbnail vào một panel 5 tab: **Retouch**, **Artboard**, **Phối cảnh**, **Watermark**, **Khám phá**, cùng mục **Ủng hộ** trên thanh tiêu đề.
 
 <div align="center">
 
@@ -39,6 +39,7 @@
 - **Rim Light** — nút **Tạo Rim Light**; khi ảnh có nhóm `Rim Light` > lớp `Color` thì chọn màu (hex, hút màu, 8 màu mẫu) và Độ sáng.
 - **Màu & Preset** — 6 bộ màu MHK (165 màu): bấm để áp, hoặc **Mix** tối đa 4 màu. File `.xmp` đặt vào `presets/` tự thành nút.
 - **Artboard** — 27 mẫu album Facebook MHK, khổ YouTube hoặc khổ tuỳ chỉnh, kèm guide vùng an toàn.
+- **Phối cảnh** — dựng hộp bằng cách kéo điểm hoặc chọn mẫu 1 / 2 / 3 điểm tụ, xem trước lưới phối cảnh trên ảnh đang mở rồi bấm **Tạo lưới** để vẽ nhóm layer `Lưới phối cảnh` phủ kín canvas làm guide. Chỉnh được cạnh trục (Tự do, Ngang 0°, Dọc 90°), ống kính (Thẳng, Góc rộng, Mắt cá), cạnh đứng 2 hoặc 3 điểm, mật độ, màu và độ mờ của lưới. Chỉ kéo điểm trong panel, không kéo trực tiếp trên canvas Photoshop. Chạy trên RGB 8/16-bit; Ctrl+Z một lần gỡ cả lưới, chạy lại thì thay lưới cũ.
 - **Watermark** — đọc EXIF của ảnh đang mở rồi thêm watermark theo hai chế độ: **Mẫu gốc** (54 mẫu Xiaomi Leica, chỉnh tên máy, địa chỉ, ISO, logo hãng, bố cục, nền) hoặc **Tự tạo** (3 kiểu khung, bo góc, logo, chọn thông số, font, canh chữ, màu nền, xem trước, lưu mẫu). Vẽ lại trên ảnh đã có watermark sẽ hỏi gỡ bản cũ. Mẫu gốc dùng font MiSans, LG1056, Oxanium: cài bằng `scripts/install-watermark-fonts.ps1` nếu có thư mục `fonts/`.
 - **Khám phá** — playlist YouTube SCCTLM và link cộng đồng ngay trong panel.
 - **Phím tắt Action** — gán F2–F12 (kèm Shift/Ctrl) cho nút **Tạo Brush** / **Tạo Rim Light**.

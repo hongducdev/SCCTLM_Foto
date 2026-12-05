@@ -1,5 +1,32 @@
 # Changelog
 
+## Chưa phát hành — Giao diện theo chuẩn SCCTLM_Vector
+
+- **Thanh tab mới:** tab đang chọn giãn ra và hiện chữ trên pill màu riêng (Retouch xanh lá, Artboard xanh dương, Phối cảnh tím, Watermark cam, Khám phá xanh nhạt); tab khác chỉ còn icon cùng màu. Pill trượt theo tab, icon có hiệu ứng khi được chọn. Mở Ủng hộ thì các tab chia đều rãnh.
+- **Màu:** nút chính đổi sang xanh `#44BA76` chữ xanh đậm; lựa chọn đang bật (chip, nhóm nút, công tắc) đổi sang xám sáng `#E4E4E2` thay vì trắng. Xanh thương hiệu `#15C671` chỉ còn ở chấm trạng thái.
+- **Nhóm nút chọn một** (Artboard, Phối cảnh, Watermark) có pill trượt nảy nhẹ; chip thu nhỏ khi nhấn. Các nhóm Nơi tạo artboard, Mẫu điểm tụ, Ống kính và Canh chữ có icon `svg.seg-ic` 14 px nảy (`seg-kick`) mỗi lần đổi lựa chọn.
+- **Picker màu, ống hút, slider & trạng thái tải:** rê chuột lên ô màu làm palette nghiêng và 4 chấm phồng lệch pha, nhấn xoay vào; ống hút chấm xuống và lặp khi đang hút. Thumb slider trắng 15 px có bóng và phóng nhẹ khi hover; thanh cuộn mảnh 4 px, `::selection` theo màu thương hiệu. Nút làm mới Phối cảnh và đọc lại EXIF xoay tròn khi chờ Photoshop; nút cập nhật lặp mũi tên thả xuống khi đang tải.
+- **Đồng bộ toàn diện vòng 3 với SCCTLM_Vector (`std-v2`):**
+  - `--select` đổi theo màu định danh của tab đang mở (`body[data-tab]` trên segmented pill, chip, switch, bảng màu), chữ luôn `#151515`; tab Ủng hộ giữ `#E4E4E2`.
+  - Thu gọn `.panel-header` thành thanh ngang phẳng không khung card (logo 24 px, 3 nút icon 24 px không viền bo 6 px); `.panel-footer` thêm đường ngăn cách trên và hover dạng pill.
+  - Thống nhất `var(--font-ui)` và 4 cỡ chữ `--fs-xs/sm/md/lg` trên toàn bộ `css/*.css` (không còn hardcode `"Segoe UI", Tahoma, sans-serif` hay cỡ lẻ `11.5px`/`12px`/`18px`).
+  - Chuẩn hóa viền `var(--line)` và bo góc `--r-lg` (18 px) cho card, `--r-md` (8 px) cho thẻ Artboard, khung xem trước và hàng danh sách; switch bo tròn `999px`; `.ab-shape i` có nền nhẹ và tô xanh khi chọn; đồng bộ `.scctlm-foto-dialog` (nút chính `--commit`, viền lỗi `--err`), `.cp-mix-apply` và `.explore-red` cao `32px`, thanh cuộn `.cp-list` mảnh `4px`.
+- **Toast thông báo:** chuyển dòng trạng thái `.panel-status` thành toast nổi `.panel-toast` ở đáy panel (tự nâng lên trên footer dính để không che nút chính), có viền trái theo loại (xanh/đỏ), nút đóng và chuyển động vào/ra 200 ms, không làm nhảy chiều cao panel.
+- **Nút gọi Photoshop báo trạng thái ngay trên nút:** đang chạy (ánh sáng quét, icon chuyển động), xong (dấu tick), lỗi (rung, dấu X). Nút Tạo artboard, Tạo lưới, Vẽ watermark, Áp dụng watermark có icon.
+- **Kích thước thống nhất:** ô nhập, chip 26 px; nút chính 32 px; tiêu đề nhóm 15 px; không còn chữ đậm 500 (Windows hiển thị thành chữ thường).
+- **Giảm chuyển động:** bật "Show animations" = tắt trong Windows thì panel tắt mọi hiệu ứng, trạng thái cuối vẫn hiện đủ.
+- **Nguồn gốc:** chuẩn thiết kế, thuật toán pill trượt và vòng đời nút chuyển thể từ SCCTLM_Vector (Apache-2.0); icon dựa trên Lucide (ISC). Ghi trong `NOTICE.md`.
+- **Kiểm tra:** `tests/check-design-tokens.js` (token, không có weight 500, thứ tự nạp, markup tab, vòng đời nút với đồng hồ giả).
+
+## Chưa phát hành — Tab Phối cảnh
+
+- **Tab Phối cảnh** (sau Artboard): dựng hộp bằng cách kéo điểm hoặc chọn mẫu 1 / 2 / 3 điểm tụ, xem trước lưới trên ảnh đang mở, bấm **Tạo lưới** để vẽ nhóm layer `Lưới phối cảnh` (layer riêng cho hộp, chân trời và từng điểm tụ) phủ kín canvas. Điều khiển: cạnh trục (Tự do, Ngang 0°, Dọc 90°), ống kính (Thẳng, Góc rộng, Mắt cá), cạnh đứng 2 / 3 điểm, mật độ, màu, độ mờ; nền xem trước là ảnh đang mở (tắt được).
+- **Cách hoạt động:** `js/perspective-geometry.js` tính mọi đường một lần cho cả xem trước lẫn bản vẽ; `jsx/perspective-draw.jsx` chỉ vẽ (mỗi nhóm đường là một work path tô một lần bằng `fillPath`, nên Foreground và công cụ của bạn không đổi). Chạy lại thì thay nhóm cũ; một Ctrl+Z gỡ hết; selection đang có được lưu rồi trả lại. Cần ảnh RGB; không nằm trong Trước / Sau.
+- **Giới hạn:** kéo điểm chỉ trong panel (CEP không vẽ lớp tương tác lên canvas Photoshop). Ống kính Góc rộng / Mắt cá là phép bẻ cong xấp xỉ về thị giác, không mô phỏng ống kính thật. Ảnh nền xem trước chụp khi mở tab, đổi ảnh hoặc bấm ↻, không tự cập nhật khi bạn sửa ảnh.
+- **Nguồn gốc:** hình học phối cảnh là toán công khai, mã và giao diện viết mới; không dùng mã hay giao diện của plugin khác.
+- **Giao diện:** thanh tab chứa vừa năm tab ở 300 px (tab rộng theo nhãn, `width: auto`) thay vì chia đều và cắt chữ "Watermark".
+- **Kiểm tra:** `tests/check-perspective-geometry.js`, `check-perspective-draw.js`, `check-perspective-markup.js` nằm trong `npm test`; `tests/photoshop-perspective-audit.jsx` chạy tay trong Photoshop (8/16-bit, một bước History, thay nhóm cũ, selection, ảnh lớn, ảnh thu nhỏ).
+
 ## v0.3.18 — Cài gọn hơn, đóng cổng gỡ lỗi, kiểm tra cập nhật nhẹ hơn
 
 - **Không còn cài cổng gỡ lỗi 9004 cho người dùng:** `.debug` chỉ được chép khi cài từ git checkout (máy dev); bản zip phát hành không chứa nó (`.gitattributes`), bộ cài xoá nó khỏi bản cài cũ, và panel tự xoá nó trên máy không phải máy dev (có hiệu lực từ lần mở Photoshop sau).

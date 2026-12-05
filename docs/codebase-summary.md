@@ -9,17 +9,20 @@ SCCTLM_Foto/
 ├── style.css                    # Định dạng cơ bản
 ├── loader.jsx                   # Trình nạp lõi ExtendScript
 ├── css/
-│   ├── layout.css               # Bố cục, tab, nút viên thuốc, nhóm thu gọn
+│   ├── layout.css               # Token thiết kế (:root), bố cục, thanh tab, nút viên thuốc, nhóm thu gọn, pill segmented
 │   ├── button-icons.css         # Icon nút (SVG mask)
 │   ├── color-presets.css        # Bộ màu MHK và Mix màu
 │   ├── diagnostics.css          # Liên kết "Chẩn đoán" ở chân panel
+│   ├── button-flow.css          # Vòng đời nút bận/xong/lỗi, micro-animation icon, khối giảm chuyển động
 │   ├── focus-ring.css          # Vòng focus bàn phím, trạng thái bận (nạp cuối)
 │   ├── artboard.css             # Tab Artboard
+│   ├── perspective.css          # Tab Phối cảnh
 │   ├── exif-frame.css           # Tab Watermark
 │   └── explore.css              # Tab Khám phá
 ├── js/
 │   ├── CSInterface.js           # Thư viện giao tiếp Adobe CEP
 │   ├── panel.js                 # Cầu nối Panel ↔ Photoshop, header Nạp lại/Cập nhật, nút .xmp
+│   ├── button-flow.js           # Gắn trạng thái bận/xong/lỗi vào nút vừa bấm khi run() gửi lệnh
 │   ├── color-mode-guard.js      # Tiền kiểm chế độ màu: lệnh nào cần RGB, mã ExtendScript chạy trước lệnh
 │   ├── error-messages.js        # Cổng duy nhất biến lỗi thô thành câu tiếng Việt kèm việc cần làm; giữ chuỗi thô cho Chẩn đoán
 │   ├── diagnostics-report.js    # Dựng báo cáo Chẩn đoán (ẩn tên người dùng) và đọc trạng thái lõi từ ExtendScript
@@ -33,7 +36,9 @@ SCCTLM_Foto/
 │   ├── create-action-buttons.js # Nút Tạo Brush / Tạo Rim Light: nạp bộ Action nếu thiếu rồi chạy
 │   ├── shortcut-conflicts.js    # Tìm nơi phím F đang được dùng (panel, phím mặc định Photoshop, phím đã đánh dấu)
 │   ├── shortcut-key-capture.js  # Ô phím tắt cạnh nút Tạo: nghe phím F, lưu danh sách
-│   ├── tab-switcher.js          # Chuyển tab Retouch / Artboard / Watermark / Khám phá; nút Ủng hộ nằm trên header
+│   ├── tab-switcher.js          # Chuyển tab Retouch / Artboard / Phối cảnh / Watermark / Khám phá; nút Ủng hộ nằm trên header
+│   ├── tab-motion.js            # Icon tab 2 lớp theo màu định danh, pill màu trượt theo tab đang chọn
+│   ├── segment-motion.js        # Pill trượt cho nhóm nút chọn một (Artboard, Phối cảnh, Watermark)
 │   ├── brush-setup-controls.js  # Brush Lab: Thiết lập cọ / Về mặc định
 │   ├── brush-controls.js        # Brush Lab: xem trước nét cọ, thanh Cỡ / Cứng
 │   ├── brush-color-controls.js  # Brush Lab: màu cọ (Foreground) cho Stroke Brush Path
@@ -41,6 +46,9 @@ SCCTLM_Foto/
 │   ├── artboard-facebook-album-presets.js # Artboard: 27 mẫu album Facebook MHK
 │   ├── artboard-layout.js       # Artboard: dữ liệu khổ, thuật toán xếp, kiểm tra
 │   ├── artboard-tab.js          # Artboard: giao diện tab
+│   ├── perspective-geometry.js  # Phối cảnh: hình học thuần (điểm tụ, chân trời, lưới, ống kính, điểm kéo, ánh xạ khung nhìn, kiểm tra spec); dùng chung cho preview và bản vẽ
+│   ├── perspective-preview.js   # Phối cảnh: xem trước trên canvas, kéo điểm bằng chuột/bút/bàn phím
+│   ├── perspective-tab.js       # Phối cảnh: điều khiển, ảnh nền từ ảnh đang mở, lệnh Tạo lưới
 │   ├── exif-frame-fields.js     # Khung ảnh: đọc EXIF thành các trường (tiêu cự, khẩu độ, tốc độ, ISO, ống kính, ngày)
 │   ├── exif-frame-layout.js     # Khung ảnh: hình học 3 kiểu khung và bo góc, màu chữ tương phản, kiểm tra spec
 │   ├── exif-frame-compose.js    # Khung ảnh: ghép giá trị trên form thành spec gửi Photoshop
@@ -71,6 +79,7 @@ SCCTLM_Foto/
 │   ├── raw-open.jsx             # $._ext_OPENRAW: mở ảnh RAW không qua hộp thoại Camera Raw (16-bit sRGB), nút "Mở ảnh RAW" trong Màu & Preset
 │   ├── color-mix.jsx            # Áp màu MHK (Look LUT) và Mix màu: $.scctlmFotoApplyColorMix
 │   ├── artboard-create.jsx      # Tạo artboard: $._ext_ARTBOARD
+│   ├── perspective-draw.jsx     # Phối cảnh: $._ext_PERSPECTIVE (vẽ nhóm layer lưới từ danh sách đường đã tính, thay nhóm cũ, một bước History; xuất ảnh thu nhỏ làm nền xem trước)
 │   ├── exif-frame.jsx           # Khung ảnh: $._ext_EXIFFRAME (đọc EXIF và font, nới canvas, vẽ chữ)
 │   ├── wm-measure.jsx           # Watermark mẫu gốc: đo độ rộng chữ bằng font thật của Photoshop
 │   ├── wm-draw.jsx              # Watermark mẫu gốc: vẽ nền, chữ, logo, khung bo, chữ dọc thành layer
@@ -112,7 +121,7 @@ SCCTLM_Foto/
 │   └── watch-plugin.js          # Theo dõi file và nạp lại panel bằng Node.js
 ├── scripts/                     # Công cụ người phát hành: release-keygen / release-sign / release-verify + build-watermark-templates.py (chuyển pack 徕卡一瞬 thành js/wm-templates-data.js và img/wm) + install-watermark-fonts.ps1 (cài font MiSans / LG1056 / Oxanium từ `fonts/` cho người dùng hiện tại)
 ├── package.json                 # Không có dependency; `npm test` chạy tests/run-checks.js
-├── tests/                       # Kiểm thử tự động (`npm test` / tests/run-checks.js chạy mọi tests/check-*.js): script, updater, hot reload, bộ màu, artboard, Khám phá, lõi jsx không dính CEP, smoke test Photoshop (`run-photoshop-smoke.ps1`, chạy tay)
+├── tests/                       # Kiểm thử tự động (`npm test` / tests/run-checks.js chạy mọi tests/check-*.js): script, updater, hot reload, bộ màu, artboard, phối cảnh, Khám phá, lõi jsx không dính CEP, smoke test Photoshop (`run-photoshop-smoke.ps1`, `photoshop-perspective-audit.jsx`, chạy tay)
 ├── docs/                        # Hướng dẫn thiết kế và nhật ký phát triển
 └── README.md
 ```

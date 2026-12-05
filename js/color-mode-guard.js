@@ -4,6 +4,7 @@
  *
  * RGB_COMMANDS: các nút tạo layer/mask trên ảnh. Hạt phim (MLXG), Hào quang (CGYSB), Hạt thô (mcwl), Chấm (sfb) tự từ
  * chối ảnh không phải RGB và không để lại layer dở (đã chạy thử trên ảnh Gray/CMYK/Lab), nên không cần chặn ở đây.
+ * Lưới phối cảnh (kind persp) cũng cần RGB: nó tô layer pixel bằng màu RGB.
  * Không chặn: WM, Brush, Rim Light, Artboard, Khung EXIF, Preset/Mix màu, Action (không tạo layer retouch theo RGB).
  * Nút mới tạo layer thì thêm vào bảng này.
  */
@@ -12,7 +13,8 @@
 
     var RGB_COMMANDS = {
         doa: ['ZCZQ', 'GGXS', 'JMXS', 'TJSH', 'TJYY', 'MBPF', 'FSJH', 'DKACR'],
-        ext: ['DS', 'WT', 'RE', 'DB', 'SE', 'BA', 'LS', 'BTNPFSD2', 'TC', 'SH']
+        ext: ['DS', 'WT', 'RE', 'DB', 'SE', 'BA', 'LS', 'BTNPFSD2', 'TC', 'SH',
+            'EC_BACKLIGHT', 'EC_BEVEL', 'EC_CHROME', 'EC_CHROME_APPLY', 'EC_SHADOW', 'EC_MOTION_TRAIL', 'EC_EXTRUDE']
     };
     var MODE_NAMES = {
         GRAYSCALE: 'Grayscale', CMYK: 'CMYK', LAB: 'Lab', INDEXEDCOLOR: 'Indexed Color', INDEXCOLOR: 'Indexed Color',
@@ -21,6 +23,7 @@
     var NOT_RGB = 'SCCTLM_NOT_RGB';
 
     function needsRgb(kind, name) {
+        if (kind === 'persp') return true;
         return (RGB_COMMANDS[kind] || []).indexOf(name) !== -1;
     }
 

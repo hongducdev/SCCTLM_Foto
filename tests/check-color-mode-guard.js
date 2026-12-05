@@ -11,6 +11,7 @@ const guard = window.scctlmFotoColorMode;
 
 for (const name of ['ZCZQ', 'GGXS', 'JMXS', 'TJSH', 'TJYY', 'MBPF', 'FSJH', 'DKACR']) assert.ok(guard.needsRgb('doa', name), `doa ${name} needs RGB`);
 for (const name of ['DS', 'WT', 'RE', 'DB', 'SE', 'BA', 'LS', 'BTNPFSD2', 'TC', 'SH']) assert.ok(guard.needsRgb('ext', name), `ext ${name} needs RGB`);
+assert.ok(guard.needsRgb('persp', {}), 'persp (perspective grid) needs RGB');
 for (const [kind, name] of [['ext', 'WM'], ['ext', 'BPP'], ['ext', 'BUGFIX'], ['doa', 'MLXG'], ['preset', 'x.xmp'], ['artboard', 'a'], ['frame', 'f']]) {
     assert.equal(guard.needsRgb(kind, name), false, `${kind} ${name} is not gated`);
 }
